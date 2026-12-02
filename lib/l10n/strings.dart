@@ -1,0 +1,147 @@
+import 'package:intl/intl.dart';
+
+import '../core/sections.dart';
+
+/// Minimal bilingual strings (Bangla default, English).
+const Map<String, List<String>> _s = {
+  'appTitle': ['Printing Costing', 'প্রিন্টিং কস্টিং'],
+  'home': ['Home', 'হোম'],
+  'history': ['History', 'হিস্ট্রি'],
+  'rates': ['Rates', 'রেট'],
+  'newEstimate': ['New Estimate', 'নতুন এস্টিমেট'],
+  'editEstimate': ['Edit Estimate', 'এস্টিমেট এডিট'],
+  'recent': ['Recent estimates', 'সাম্প্রতিক এস্টিমেট'],
+  'empty': ['No estimates yet', 'এখনও কোনো এস্টিমেট নেই'],
+  'customer': ['Customer', 'কাস্টমারের নাম'],
+  'job': ['Job / product', 'কাজ / প্রোডাক্ট'],
+  'quantity': ['Quantity (pcs)', 'পরিমাণ (পিস)'],
+  'profit': ['Profit %', 'লাভ %'],
+  'addItem': ['Add cost item', 'খরচ যোগ করুন'],
+  'noItems': ['No cost items added', 'কোনো খরচ যোগ করা হয়নি'],
+  'section': ['Section', 'সেকশন'],
+  'note': ['Note (optional)', 'বিবরণ (ঐচ্ছিক)'],
+  'amount': ['Amount (৳)', 'পরিমাণ (৳)'],
+  'save': ['Save', 'সেভ'],
+  'cancel': ['Cancel', 'বাতিল'],
+  'delete': ['Delete', 'ডিলিট'],
+  'calculate': ['Calculate', 'হিসাব করুন'],
+  'useResult': ['Use this amount', 'এই পরিমাণ বসান'],
+  'viewQuote': ['Calculate & view quote', 'হিসাব ও কোট দেখুন'],
+  'totalCost': ['Total cost', 'মোট খরচ'],
+  'profitAmt': ['Profit', 'লাভ'],
+  'custPrice': ['Customer price', 'কাস্টমার মূল্য'],
+  'perUnit': ['Per unit price', 'প্রতি পিস মূল্য'],
+  'quote': ['Quote', 'কোট'],
+  'costSheet': ['PRINTING COST SHEET', 'প্রিন্টিং কস্টিং শিট'],
+  'sharePdf': ['Share PDF', 'PDF শেয়ার'],
+  'edit': ['Edit', 'এডিট'],
+  'date': ['Date', 'তারিখ'],
+  'machine': ['Machine', 'মেশিন'],
+  'plates': ['Number of plates', 'প্লেটের সংখ্যা'],
+  'minCharge': ['Minimum charge', 'মিনিমাম চার্জ'],
+  'perThousand': ['Per thousand', 'পার থাউজেন্ড'],
+  'usedHigher': ['Higher of the two is used', 'যেটা বেশি সেটা ধরা হয়'],
+  'lamType': ['Lamination type', 'লেমিনেশনের ধরন'],
+  'glue': ['Glue', 'গ্লু'],
+  'matte': ['Matte', 'ম্যাট'],
+  'spotuv': ['Spot UV', 'স্পট ইউভি'],
+  'width': ['Width (inch)', 'প্রস্থ (ইঞ্চি)'],
+  'height': ['Height (inch)', 'উচ্চতা (ইঞ্চি)'],
+  'paperUnit': ['Rate is per', 'রেট প্রতি'],
+  'ream': ['Ream', 'রিম'],
+  'sheet': ['Sheet', 'শীট'],
+  'rate': ['Rate (৳)', 'রেট (৳)'],
+  'units': ['Number of units', 'ইউনিট সংখ্যা'],
+  'wastage': ['Wastage %', 'ওয়েস্টেজ %'],
+  'autoCalc': ['Auto calculator', 'অটো ক্যালকুলেটর'],
+  'invalid': ['Enter a valid number', 'সঠিক সংখ্যা দিন'],
+  'required': ['Required', 'আবশ্যক'],
+  'needItems': ['Add at least one cost item', 'কমপক্ষে একটি খরচ যোগ করুন'],
+  'plateRates': ['Plate rate (per plate)', 'প্লেট রেট (প্রতি প্লেট)'],
+  'printMinRates': ['Printing minimum (per plate)', 'প্রিন্টিং মিনিমাম (প্রতি প্লেট)'],
+  'printKRates': ['Printing per 1000 impressions', 'প্রিন্টিং প্রতি হাজার'],
+  'lamRates': ['Lamination (per sq inch)', 'লেমিনেশন (প্রতি বর্গইঞ্চি)'],
+  'resetRates': ['Reset to defaults', 'ডিফল্টে ফিরুন'],
+  'saved': ['Saved', 'সেভ হয়েছে'],
+  'deleteQ': ['Delete this estimate?', 'এই এস্টিমেট ডিলিট করবেন?'],
+  'language': ['Language', 'ভাষা'],
+  'pro': ['Pro', 'প্রো'],
+  'free': ['Free', 'ফ্রি'],
+  'upgrade': ['Upgrade to Pro', 'প্রো-তে আপগ্রেড'],
+  'company': ['Company', 'কোম্পানি'],
+  'companyName': ['Company name', 'কোম্পানির নাম'],
+  'address': ['Address', 'ঠিকানা'],
+  'phone': ['Phone', 'ফোন'],
+  'logo': ['Logo', 'লোগো'],
+  'pickLogo': ['Choose logo', 'লোগো বাছুন'],
+  'removeLogo': ['Remove logo', 'লোগো মুছুন'],
+  'proOnly': [
+    'Pro feature: upgrade to edit your company details',
+    'প্রো ফিচার: কোম্পানির তথ্য দিতে আপগ্রেড করুন'
+  ],
+  'limitTitle': ['Free limit reached', 'ফ্রি সীমা শেষ'],
+  'limitMsg': [
+    'The free version saves up to 10 estimates. Upgrade to Pro or delete old ones.',
+    'ফ্রি ভার্সনে সর্বোচ্চ ১০টি এস্টিমেট সেভ করা যায়। প্রো-তে আপগ্রেড করুন বা পুরনো এস্টিমেট ডিলিট করুন।'
+  ],
+  'savedCount': ['Saved estimates', 'সেভ করা এস্টিমেট'],
+  'fCalc': ['All calculations', 'সব হিসাব'],
+  'fHistory': ['Saved estimates', 'সেভ করা এস্টিমেট'],
+  'unlimited': ['Unlimited', 'সীমাহীন'],
+  'fWatermark': ['PDF without watermark', 'ওয়াটারমার্ক ছাড়া PDF'],
+  'fCompany': ['Your company name & logo on quotes', 'কোটে নিজের কোম্পানির নাম ও লোগো'],
+  'subscribe': ['Subscribe: 1 year', 'সাবস্ক্রাইব: ১ বছর'],
+  'billingSoon': [
+    'Payment is not connected in this build yet.',
+    'এই ভার্সনে পেমেন্ট এখনও যুক্ত হয়নি।'
+  ],
+  'testActivate': ['Activate Pro (test build only)', 'প্রো চালু করুন (শুধু টেস্ট বিল্ড)'],
+  'proActive': ['Pro active until', 'প্রো সক্রিয়, মেয়াদ'],
+  'pdfFontNote': [
+    'PDF font could not be loaded (offline); Bangla text may not show.',
+    'PDF ফন্ট লোড হয়নি (অফলাইন); বাংলা লেখা নাও দেখা যেতে পারে।'
+  ],
+};
+
+class L10n {
+  static bool bn = true;
+
+  static String t(String key) {
+    final v = _s[key];
+    if (v == null) return key;
+    return bn ? v[1] : v[0];
+  }
+
+  static String section(String key) {
+    final s = sectionByKey(key);
+    return bn ? s.bn : s.en;
+  }
+
+  static String digits(String s) {
+    if (!bn) return s;
+    const bnD = '০১২৩৪৫৬৭৮৯';
+    final b = StringBuffer();
+    for (final r in s.runes) {
+      final c = String.fromCharCode(r);
+      final i = '0123456789'.indexOf(c);
+      b.write(i >= 0 ? bnD[i] : c);
+    }
+    return b.toString();
+  }
+
+  static String num(double v, {int maxDecimals = 2}) {
+    final f = NumberFormat('#,##0.${'#' * maxDecimals}', 'en');
+    return digits(f.format(v));
+  }
+
+  static String money(double v) => '৳ ${num(v)}';
+
+  /// Per-unit prices under 1 show more decimals for accuracy.
+  static String perUnit(double v) =>
+      '৳ ${num(v, maxDecimals: v < 1 ? 4 : 2)}';
+
+  static String date(DateTime d) {
+    String two(int n) => n.toString().padLeft(2, '0');
+    return digits('${two(d.day)}/${two(d.month)}/${d.year}');
+  }
+}

@@ -1,0 +1,74 @@
+import 'package:flutter/foundation.dart';
+
+import 'core/company.dart';
+import 'core/entitlement.dart';
+import 'core/models.dart';
+import 'core/rates.dart';
+import 'data/db.dart';
+import 'l10n/strings.dart';
+
+class FreeLimitReached implements Exception {}
+
+class AppState extends ChangeNotifier {
+  final AppDb _db = AppDb();
+  Rates rates = Rates.defaults();
+  List<Estimate> history = [];
+  DateTime? proUntil;
+  CompanyProfile company = const CompanyProfile();
+
+  bool get isPro => isProActive(proUntil, DateTime.now());
+  bool get canSaveNew =>
+      canSaveNewEstimate(savedCount: history.length, isPro: isPro);
+
+  Future<void> init() async {
+    L10n.bn = await _db.loadBangla();
+    rates = await _db.loadRates();
+    history = await _db.loadEstimates();
+    proUntil = await _db.loadProUntil();
+    company = await _db.loadCompany();
+    notifyListeners();
+  }
+
+  Future<void> setBangla(bool bn) async {
+    L10n.bn = bn;
+    notifyListeners();
+    await _db.saveBangla(bn);
+  }
+
+  Future<void> saveRates(Rates r) async {
+    rates = r;
+    notifyListeners();
+    await _db.saveRates(r);
+  }
+
+  /// New estimates are limited on Free; edits are always allowed.
+  Future<Estimate> saveEstimate(Estimate e) async {
+    if (e.id == null && !canSaveNew) throw FreeLimitReached();
+    final saved = await _db.saveEstimate(e);
+    history = await _db.loadEstimates();
+    notifyListeners();
+    return saved;
+  }
+
+  Future<void> deleteEstimate(int id) async {
+    await _db.deleteEstimate(id);
+    history = await _db.loadEstimates();
+    notifyListeners();
+  }
+
+  Future<void> saveCompany(CompanyProfile c) async {
+    company = c;
+    notifyListeners();
+    await _db.saveCompany(c);
+  }
+
+  /// Called by the billing layer once a purchase is verified.
+  /// Until Google Play Billing is connected, only a debug build calls this.
+  Future<void> activatePro1Year() async {
+    proUntil = proExpiryFrom(DateTime.now());
+    notifyListeners();
+    await _db.saveProUntil(proUntil!);
+  }
+}
+
+final AppState app = AppState();
