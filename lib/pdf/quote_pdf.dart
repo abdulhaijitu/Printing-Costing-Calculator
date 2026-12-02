@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
@@ -16,9 +17,13 @@ Future<(Uint8List, bool)> buildQuotePdf(Estimate e,
   pw.Font? base;
   pw.Font? bold;
   var fontOk = true;
+  // The font ships inside the app (assets/fonts): the app has no internet
+  // access, so it must never depend on a download here.
   try {
-    base = await PdfGoogleFonts.notoSansBengaliRegular();
-    bold = await PdfGoogleFonts.notoSansBengaliBold();
+    base = pw.Font.ttf(
+        await rootBundle.load('assets/fonts/NotoSansBengali-Regular.ttf'));
+    bold = pw.Font.ttf(
+        await rootBundle.load('assets/fonts/NotoSansBengali-Bold.ttf'));
   } catch (_) {
     fontOk = false;
   }
