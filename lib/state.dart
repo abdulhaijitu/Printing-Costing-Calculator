@@ -2,9 +2,12 @@ import 'package:flutter/foundation.dart';
 
 import 'core/company.dart';
 import 'core/entitlement.dart';
+import 'core/license.dart';
+import 'core/license_public_key.dart';
 import 'core/models.dart';
 import 'core/rates.dart';
 import 'data/db.dart';
+import 'data/device_id.dart';
 import 'l10n/strings.dart';
 
 class FreeLimitReached implements Exception {}
@@ -16,6 +19,9 @@ class AppState extends ChangeNotifier {
   DateTime? proUntil;
   CompanyProfile company = const CompanyProfile();
 
+  /// Short ID the customer sends you to get a license key (e.g. 7K3F-Q9ZA).
+  String deviceId = '';
+
   bool get isPro => isProActive(proUntil, DateTime.now());
   bool get canSaveNew =>
       canSaveNewEstimate(savedCount: history.length, isPro: isPro);
@@ -26,7 +32,22 @@ class AppState extends ChangeNotifier {
     history = await _db.loadEstimates();
     proUntil = await _db.loadProUntil();
     company = await _db.loadCompany();
+    deviceId = await loadDeviceId(_db);
     notifyListeners();
+  }
+
+  /// Checks a license key the customer typed; on success unlocks Pro until
+  /// the key's expiry and remembers the key.
+  Future<LicenseCheck> activateWithKey(String key) async {
+    final r = await verifyLicenseKey(
+        key: key, deviceId: deviceId, publicKeyBytes: kLicensePublicKey);
+    if (r.isValid) {
+      proUntil = r.expiry;
+      notifyListeners();
+      await _db.saveProUntil(proUntil!);
+      await _db.saveLicenseKey(key.trim());
+    }
+    return r;
   }
 
   Future<void> setBangla(bool bn) async {

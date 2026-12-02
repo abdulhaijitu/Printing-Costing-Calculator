@@ -49,5 +49,9 @@ app.*.map.json
 *.jks
 *.keystore
 
+# License signing secret + customer list (never commit)
+/tool/license_private.key
+/tool/licenses.csv
+
 # Widget Preview related
 .widget_preview/

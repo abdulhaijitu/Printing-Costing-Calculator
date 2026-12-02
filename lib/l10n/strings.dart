@@ -90,11 +90,26 @@ const Map<String, List<String>> _s = {
   'unlimited': ['Unlimited', 'সীমাহীন'],
   'fWatermark': ['PDF without watermark', 'ওয়াটারমার্ক ছাড়া PDF'],
   'fCompany': ['Your company name & logo on quotes', 'কোটে নিজের কোম্পানির নাম ও লোগো'],
-  'subscribe': ['Subscribe: 1 year', 'সাবস্ক্রাইব: ১ বছর'],
-  'billingSoon': [
-    'Payment is not connected in this build yet.',
-    'এই ভার্সনে পেমেন্ট এখনও যুক্ত হয়নি।'
+  'activateTitle': ['Activate Pro', 'প্রো চালু করুন'],
+  'deviceId': ['Your Device ID', 'আপনার ডিভাইস আইডি'],
+  'copyId': ['Copy', 'কপি'],
+  'copied': ['Copied', 'কপি হয়েছে'],
+  'howToGetKey': [
+    'Send this Device ID to us to get your license key. The key works only on this phone.',
+    'লাইসেন্স কী পেতে এই ডিভাইস আইডি আমাদের পাঠান। কী শুধু এই ফোনেই কাজ করবে।'
   ],
+  'licenseKey': ['License key', 'লাইসেন্স কী'],
+  'activate': ['Activate', 'চালু করুন'],
+  'keyOk': ['Pro activated', 'প্রো চালু হয়েছে'],
+  'keyMalformed': [
+    'That does not look like a license key. Check for missing characters.',
+    'এটা লাইসেন্স কী-র মতো দেখাচ্ছে না। কোনো অক্ষর বাদ পড়েছে কিনা দেখুন।'
+  ],
+  'keyBadSig': [
+    'This key is not valid for this phone.',
+    'এই কী এই ফোনের জন্য নয়।'
+  ],
+  'keyExpired': ['This key has expired on', 'এই কী-র মেয়াদ শেষ হয়েছে'],
   'testActivate': ['Activate Pro (test build only)', 'প্রো চালু করুন (শুধু টেস্ট বিল্ড)'],
   'proActive': ['Pro active until', 'প্রো সক্রিয়, মেয়াদ'],
   'pdfFontNote': [

@@ -82,6 +82,12 @@ class AppDb {
 
   Future<void> saveProUntil(DateTime d) => _set('proUntil', d.toIso8601String());
 
+  Future<String?> loadLicenseKey() => _get('licenseKey');
+  Future<void> saveLicenseKey(String k) => _set('licenseKey', k);
+
+  Future<String?> loadInstallId() => _get('installId');
+  Future<void> saveInstallId(String id) => _set('installId', id);
+
   Future<CompanyProfile> loadCompany() async {
     final s = await _get('company');
     if (s == null) return const CompanyProfile();

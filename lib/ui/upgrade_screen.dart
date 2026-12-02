@@ -1,12 +1,28 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../core/entitlement.dart';
+import '../core/license.dart';
 import '../l10n/strings.dart';
 import '../state.dart';
 
-class UpgradeScreen extends StatelessWidget {
+class UpgradeScreen extends StatefulWidget {
   const UpgradeScreen({super.key});
+
+  @override
+  State<UpgradeScreen> createState() => _UpgradeScreenState();
+}
+
+class _UpgradeScreenState extends State<UpgradeScreen> {
+  final _key = TextEditingController();
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _key.dispose();
+    super.dispose();
+  }
 
   TableRow _row(String feature, String free, String pro, {bool head = false}) {
     final st = TextStyle(fontWeight: head ? FontWeight.bold : FontWeight.normal);
@@ -15,6 +31,24 @@ class UpgradeScreen extends StatelessWidget {
           child: Text(t, style: st, textAlign: a),
         );
     return TableRow(children: [c(feature, TextAlign.start), c(free), c(pro)]);
+  }
+
+  Future<void> _activate() async {
+    final text = _key.text.trim();
+    if (text.isEmpty) return;
+    setState(() => _busy = true);
+    final r = await app.activateWithKey(text);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    final msg = switch (r.status) {
+      LicenseStatus.ok => L10n.t('keyOk'),
+      LicenseStatus.malformed => L10n.t('keyMalformed'),
+      LicenseStatus.badSignature => L10n.t('keyBadSig'),
+      LicenseStatus.expired =>
+        '${L10n.t('keyExpired')} ${L10n.date(r.expiry!)}',
+    };
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+    if (r.isValid) _key.clear();
   }
 
   @override
@@ -55,14 +89,80 @@ class UpgradeScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 24),
-            if (!app.isPro)
-              FilledButton.icon(
-                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-                icon: const Icon(Icons.workspace_premium),
-                label: Text(L10n.t('subscribe')),
-                onPressed: () => ScaffoldMessenger.of(ctx).showSnackBar(
-                    SnackBar(content: Text(L10n.t('billingSoon')))),
+            Text(L10n.t('activateTitle'),
+                style: Theme.of(ctx).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(L10n.t('deviceId'),
+                        style: Theme.of(ctx).textTheme.labelLarge),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: SelectableText(
+                            app.deviceId.isEmpty ? '…' : app.deviceId,
+                            style: Theme.of(ctx)
+                                .textTheme
+                                .headlineSmall
+                                ?.copyWith(fontFeatures: const [
+                              FontFeature.tabularFigures()
+                            ]),
+                          ),
+                        ),
+                        TextButton.icon(
+                          icon: const Icon(Icons.copy, size: 18),
+                          label: Text(L10n.t('copyId')),
+                          onPressed: app.deviceId.isEmpty
+                              ? null
+                              : () async {
+                                  await Clipboard.setData(
+                                      ClipboardData(text: app.deviceId));
+                                  if (!ctx.mounted) return;
+                                  ScaffoldMessenger.of(ctx).showSnackBar(
+                                      SnackBar(
+                                          content: Text(L10n.t('copied'))));
+                                },
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(L10n.t('howToGetKey'),
+                        style: Theme.of(ctx).textTheme.bodySmall),
+                  ],
+                ),
               ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _key,
+              decoration: InputDecoration(
+                labelText: L10n.t('licenseKey'),
+                border: const OutlineInputBorder(),
+                hintText: 'PCC1-…',
+              ),
+              maxLines: 3,
+              minLines: 1,
+              autocorrect: false,
+              enableSuggestions: false,
+              keyboardType: TextInputType.visiblePassword,
+              onSubmitted: (_) => _activate(),
+            ),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+              icon: _busy
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2))
+                  : const Icon(Icons.workspace_premium),
+              label: Text(L10n.t('activate')),
+              onPressed: _busy ? null : _activate,
+            ),
             // Never shipped: only exists in debug builds for testing Pro features.
             if (kDebugMode && !app.isPro) ...[
               const SizedBox(height: 12),
