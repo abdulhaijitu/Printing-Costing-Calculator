@@ -1,42 +1,50 @@
-import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
 import '../core/company.dart';
 import '../core/models.dart';
-import 'quote_html.dart';
+import 'quote_raster.dart';
 
-String? _fontRegular;
-String? _fontBold;
+/// Embeds a page rendered by [renderQuotePages] without re-encoding: the raw
+/// RGB pixels go straight into the PDF stream (flate-compressed by `pdf`).
+class _RgbPage extends pw.ImageProvider {
+  _RgbPage(this._rgb, int w, int h)
+      : super(w, h, PdfImageOrientation.topLeft, null);
+  final Uint8List _rgb;
 
-Future<void> _loadFonts() async {
-  if (_fontRegular != null) return;
-  try {
-    final r = await rootBundle.load('assets/fonts/NotoSansBengali-Regular.ttf');
-    final b = await rootBundle.load('assets/fonts/NotoSansBengali-Bold.ttf');
-    _fontRegular = base64Encode(r.buffer.asUint8List());
-    _fontBold = base64Encode(b.buffer.asUint8List());
-  } catch (_) {
-    // The WebView falls back to the system Bangla font.
-  }
+  @override
+  PdfImage buildImage(pw.Context context, {int? width, int? height}) =>
+      PdfImage(context.document,
+          image: _rgb, width: this.width!, height: this.height!, alpha: false);
 }
 
-/// Builds the customer quote PDF from HTML via the platform renderer, which
-/// shapes Bangla correctly (the pure-Dart pdf package cannot). The second
-/// value is kept for the caller's "font missing" notice; always true here.
+/// Builds the customer quote PDF. Each A4 page is drawn offscreen with
+/// Flutter's text engine (correct Bangla shaping) and embedded as an image.
+/// The second value is kept for the caller's "font missing" notice; always
+/// true here because the font ships inside the app.
 Future<(Uint8List, bool)> buildQuotePdf(Estimate e,
     {required bool isPro, CompanyProfile? company}) async {
-  await _loadFonts();
-  final html = quoteHtml(e,
-      isPro: isPro,
-      company: company,
-      fontRegularB64: _fontRegular,
-      fontBoldB64: _fontBold);
-  final bytes = await Printing.convertHtml(html: html, format: PdfPageFormat.a4);
-  return (bytes, true);
+  final pages = await renderQuotePages(e, isPro: isPro, company: company);
+  final doc = pw.Document(
+    title: 'Quote - ${e.customer}',
+    author: 'Printing Costing Calculator',
+    compress: true,
+  );
+  for (final p in pages) {
+    final img = _RgbPage(rgbaToRgb(p.rgba), p.width, p.height);
+    doc.addPage(pw.Page(
+      pageFormat: PdfPageFormat.a4,
+      margin: pw.EdgeInsets.zero,
+      build: (_) => pw.Image(img,
+          fit: pw.BoxFit.fill,
+          width: PdfPageFormat.a4.width,
+          height: PdfPageFormat.a4.height),
+    ));
+  }
+  return (await doc.save(), true);
 }
 
 Future<bool> shareQuotePdf(Estimate e,

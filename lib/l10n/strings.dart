@@ -178,7 +178,8 @@ class L10n {
   }
 
   static String num(double v, {int maxDecimals = 2}) {
-    final f = NumberFormat('#,##0.${'#' * maxDecimals}', 'en');
+    final f = NumberFormat(
+        maxDecimals > 0 ? '#,##0.${'#' * maxDecimals}' : '#,##0', 'en');
     return digits(f.format(v));
   }
 
