@@ -37,6 +37,7 @@ echo '<h1>Printing Costing Calculator — Pro</h1>';
 if ($err) echo '<p class="err">' . h($err) . '</p>';
 echo '<form method="post">';
 echo '<label>আপনার ডিভাইস আইডি<input name="device" value="' . h($device) . '" placeholder="7K3F-Q9ZA" autocapitalize="characters" autocomplete="off" required></label>';
+echo '<p class="meta" style="margin:-.5rem 0 1rem">অ্যাপের ওপরে ডান পাশের 👑 আইকনে ট্যাপ করুন → <b>প্রো-তে আপগ্রেড</b> পেজে ৮ অক্ষরের ডিভাইস আইডি দেখাবে (যেমন 7K3F-Q9ZA)। অ্যাপ থেকে <b>প্রো কিনুন</b> চাপলে আইডি নিজে থেকেই বসে যায়।</p>';
 echo '<label>প্ল্যান<select name="plan">';
 foreach (plans() as $id => $p) {
     $sel = $id === $planId ? ' selected' : '';
