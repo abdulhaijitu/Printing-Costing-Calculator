@@ -1,9 +1,9 @@
 {
-    "versionCode":  6,
-    "version":  "1.3.1",
-    "apk":  "https://github.com/abdulhaijitu/Printing-Costing-Calculator/releases/download/v1.3.1/PrintingCostingCalculator-v1.3.1.apk",
-    "sha256":  "42cb00e525f85cddd6310d1af4460b99a5f824b37687d8a1af2b479bb45ba44e",
-    "size":  53921203,
-    "notes_bn":  "PDF কোটেশনে বাংলা লেখা এখন ঠিকমতো দেখায় (কার ও যুক্তাক্ষর)।",
-    "notes_en":  "Bangla text in PDF quotes now renders correctly (vowel signs and conjuncts)."
+    "versionCode":  7,
+    "version":  "1.3.2",
+    "apk":  "https://github.com/abdulhaijitu/Printing-Costing-Calculator/releases/download/v1.3.2/PrintingCostingCalculator-v1.3.2.apk",
+    "sha256":  "fefbd389c8e50da05dc7abb8baf536b6359ea67d0632ba0f5d5fa1b430a71dd3",
+    "size":  54511155,
+    "notes_bn":  "PDF শেয়ার আর আটকে থাকে না, বাংলা ঠিকমতো আসে। রেট ট্যাবে কাগজের রেট সেভ রাখা যায়। লাভ % বা ফিক্সড টাকায় দেওয়া যায়।",
+    "notes_en":  "PDF share no longer hangs and Bangla renders correctly. Save paper rates in the Rates tab. Profit can be a percentage or a fixed amount."
 }
