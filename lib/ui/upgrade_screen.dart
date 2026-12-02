@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../core/buy.dart';
@@ -8,6 +9,7 @@ import '../core/entitlement.dart';
 import '../core/license.dart';
 import '../l10n/strings.dart';
 import '../state.dart';
+import 'update_dialog.dart';
 
 class UpgradeScreen extends StatefulWidget {
   const UpgradeScreen({super.key});
@@ -19,6 +21,29 @@ class UpgradeScreen extends StatefulWidget {
 class _UpgradeScreenState extends State<UpgradeScreen> {
   final _key = TextEditingController();
   bool _busy = false;
+  bool _checking = false;
+  String _version = '';
+
+  @override
+  void initState() {
+    super.initState();
+    PackageInfo.fromPlatform().then((p) {
+      if (mounted) setState(() => _version = '${p.version} (${p.buildNumber})');
+    });
+  }
+
+  Future<void> _checkUpdate() async {
+    setState(() => _checking = true);
+    final u = await app.checkForUpdateNow();
+    if (!mounted) return;
+    setState(() => _checking = false);
+    if (u == null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(L10n.t('upToDate'))));
+    } else {
+      await showUpdateDialog(context, u);
+    }
+  }
 
   @override
   void dispose() {
@@ -190,6 +215,20 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
                   : const Icon(Icons.workspace_premium),
               label: Text(L10n.t('activate')),
               onPressed: _busy ? null : _activate,
+            ),
+            const SizedBox(height: 28),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.system_update),
+              title: Text('${L10n.t('version')} ${L10n.digits(_version)}'),
+              trailing: _checking
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2))
+                  : TextButton(
+                      onPressed: _checkUpdate,
+                      child: Text(L10n.t('checkUpdate'))),
             ),
             // Never shipped: only exists in debug builds for testing Pro features.
             if (kDebugMode && !app.isPro) ...[

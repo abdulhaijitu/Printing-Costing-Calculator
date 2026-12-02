@@ -8,7 +8,7 @@ Printing Costing Calculator ("the App") helps printing businesses estimate job c
 
 ## Summary
 
-- The App works fully offline. It does not require an internet connection and does not itself send any data to us or to third parties.
+- The App works offline. It uses the internet only to check for a newer version and, if you choose, to download it (see "Update check" below). It does not send your data to us or to third parties.
 - All information you enter stays on your device.
 - Buying Pro happens in your web browser, not inside the App. The only thing the App passes to that page is an anonymous Device ID (see "Buying Pro" below).
 - We do not collect personal data, usage analytics, crash reports, advertising identifiers, or location.
@@ -29,7 +29,13 @@ This data is never transmitted off your device by the App. It is deleted when yo
 - **Photos / media (logo selection):** when you choose to add a company logo, the App opens the system picker so you can select an image. Only the image you pick is read, and a copy is stored locally for use on your quotes. The App does not browse or upload your photo library.
 - **Sharing PDFs:** when you tap "Share PDF", the App generates a quote PDF and hands it to the Android share sheet. Where the file goes (email, messaging app, cloud storage, printer) is entirely your choice and is governed by the privacy policy of the app you share it with.
 
-The App does not request internet, location, contacts, microphone, camera, or background permissions.
+The App does not request location, contacts, microphone, camera, or background permissions.
+
+## Update check (internet)
+
+- About once a day when you open the App, and whenever you tap "Check for update", the App fetches a small file (`https://pcc.ctweb.app/version.json`) that lists the latest version. This is a plain HTTPS request; it carries no Device ID, no account and no personal data. Our server may log the request's IP address and time as ordinary web‑server logs.
+- If a newer version exists and you tap "Update", the App downloads the new APK from GitHub Releases (`github.com/abdulhaijitu/Printing-Costing-Calculator`), verifies its checksum, and opens the Android installer. Nothing is installed without you tapping "Install". GitHub's privacy policy applies to that download.
+- The App uses the internet for nothing else.
 
 ## Buying Pro
 
@@ -50,7 +56,7 @@ Because your data stays on your device, its security depends on your device's ow
 
 If the App adds features that change how data is handled (for example, cloud backup), we will update this policy and change the effective date above before those features are released.
 
-*2 December 2026: added the "Buying Pro" section for the Pro purchase flow introduced in version 1.2.0.*
+*2 December 2026: added the "Buying Pro" section for the Pro purchase flow introduced in version 1.2.0, and the "Update check" section for the in‑app update feature introduced in version 1.3.0.*
 
 ## Contact
 

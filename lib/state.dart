@@ -6,8 +6,10 @@ import 'core/license.dart';
 import 'core/license_public_key.dart';
 import 'core/models.dart';
 import 'core/rates.dart';
+import 'core/update.dart';
 import 'data/db.dart';
 import 'data/device_id.dart';
+import 'data/updater.dart';
 import 'l10n/strings.dart';
 
 class FreeLimitReached implements Exception {}
@@ -48,6 +50,23 @@ class AppState extends ChangeNotifier {
       await _db.saveLicenseKey(key.trim());
     }
     return r;
+  }
+
+  /// Automatic check, at most once per [kUpdateCheckInterval]. Returns the
+  /// update to offer, or null (not due, offline, or already latest).
+  Future<UpdateInfo?> maybeCheckForUpdate() async {
+    final now = DateTime.now();
+    if (!updateCheckDue(await _db.loadLastUpdateCheck(), now)) return null;
+    final u = await fetchAvailableUpdate();
+    await _db.saveLastUpdateCheck(now);
+    return u;
+  }
+
+  /// Manual check from the Upgrade screen; always contacts the server.
+  Future<UpdateInfo?> checkForUpdateNow() async {
+    final u = await fetchAvailableUpdate();
+    await _db.saveLastUpdateCheck(DateTime.now());
+    return u;
   }
 
   Future<void> setBangla(bool bn) async {

@@ -8,6 +8,7 @@ import 'core/license.dart';
 import 'l10n/strings.dart';
 import 'state.dart';
 import 'ui/company_screen.dart';
+import 'ui/update_dialog.dart';
 import 'ui/history_screen.dart';
 import 'ui/upgrade_screen.dart';
 import 'ui/home_screen.dart';
@@ -101,6 +102,16 @@ class RootShell extends StatefulWidget {
 
 class _RootShellState extends State<RootShell> {
   int _i = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // Runs after the first frame; silently does nothing when offline.
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final u = await app.maybeCheckForUpdate();
+      if (u != null && mounted) await showUpdateDialog(context, u);
+    });
+  }
 
   @override
   Widget build(BuildContext context) =>

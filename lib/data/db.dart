@@ -85,6 +85,13 @@ class AppDb {
   Future<String?> loadLicenseKey() => _get('licenseKey');
   Future<void> saveLicenseKey(String k) => _set('licenseKey', k);
 
+  Future<DateTime?> loadLastUpdateCheck() async {
+    final v = await _get('lastUpdateCheck');
+    return v == null ? null : DateTime.tryParse(v);
+  }
+  Future<void> saveLastUpdateCheck(DateTime d) =>
+      _set('lastUpdateCheck', d.toIso8601String());
+
   Future<String?> loadInstallId() => _get('installId');
   Future<void> saveInstallId(String id) => _set('installId', id);
 

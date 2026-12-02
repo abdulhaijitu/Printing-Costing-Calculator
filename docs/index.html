@@ -25,7 +25,7 @@
 
 <h2>Summary</h2>
 <ul>
-  <li>The App works fully offline. It does not require an internet connection and does not itself send any data to us or to third parties.</li>
+  <li>The App works offline. It uses the internet only to check for a newer version and, if you choose, to download it (see "Update check" below). It does not send your data to us or to third parties.</li>
   <li>All information you enter stays on your device.</li>
   <li>Buying Pro happens in your web browser, not inside the App. The only thing the App passes to that page is an anonymous Device ID (see "Buying Pro" below).</li>
   <li>We do not collect personal data, usage analytics, crash reports, advertising identifiers, or location.</li>
@@ -46,7 +46,14 @@
   <li><strong>Photos / media (logo selection):</strong> when you choose to add a company logo, the App opens the system picker so you can select an image. Only the image you pick is read, and a copy is stored locally for use on your quotes. The App does not browse or upload your photo library.</li>
   <li><strong>Sharing PDFs:</strong> when you tap "Share PDF", the App generates a quote PDF and hands it to the Android share sheet. Where the file goes (email, messaging app, cloud storage, printer) is entirely your choice and is governed by the privacy policy of the app you share it with.</li>
 </ul>
-<p>The App does not request internet, location, contacts, microphone, camera, or background permissions.</p>
+<p>The App does not request location, contacts, microphone, camera, or background permissions.</p>
+
+<h2>Update check (internet)</h2>
+<ul>
+  <li>About once a day when you open the App, and whenever you tap "Check for update", the App fetches a small file (<code>https://pcc.ctweb.app/version.json</code>) that lists the latest version. This is a plain HTTPS request; it carries no Device ID, no account and no personal data. Our server may log the request's IP address and time as ordinary web‑server logs.</li>
+  <li>If a newer version exists and you tap "Update", the App downloads the new APK from GitHub Releases (<code>github.com/abdulhaijitu/Printing-Costing-Calculator</code>), verifies its checksum, and opens the Android installer. Nothing is installed without you tapping "Install". GitHub's privacy policy applies to that download.</li>
+  <li>The App uses the internet for nothing else.</li>
+</ul>
 
 <h2>Buying Pro</h2>
 <ul>
@@ -64,7 +71,7 @@
 
 <h2>Changes to this policy</h2>
 <p>If the App adds features that change how data is handled (for example, cloud backup), we will update this policy and change the effective date above before those features are released.</p>
-<p><em>2 December 2026: added the "Buying Pro" section for the Pro purchase flow introduced in version 1.2.0.</em></p>
+<p><em>2 December 2026: added the "Buying Pro" section for the Pro purchase flow introduced in version 1.2.0, and the "Update check" section for the in‑app update feature introduced in version 1.3.0.</em></p>
 
 <h2>Contact</h2>
 <p>Questions about this policy can be sent to: hello@mahjitu.me</p>

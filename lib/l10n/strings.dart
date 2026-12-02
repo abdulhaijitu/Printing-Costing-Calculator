@@ -108,6 +108,29 @@ const Map<String, List<String>> _s = {
     'Could not open the browser. Visit pcc.ctweb.app/buy.php and enter your Device ID.',
     'ব্রাউজার খোলা গেল না। pcc.ctweb.app/buy.php-এ গিয়ে আপনার ডিভাইস আইডি দিন।'
   ],
+  'updateAvailable': ['New version', 'নতুন ভার্সন'],
+  'updateHint': [
+    'Tap Update: the app downloads the new version and opens the installer. Your data and Pro license stay.',
+    'আপডেট চাপলে অ্যাপ নতুন ভার্সন ডাউনলোড করে ইনস্টলার খুলবে। আপনার ডেটা ও প্রো লাইসেন্স থাকবে।'
+  ],
+  'later': ['Later', 'পরে'],
+  'updateNow': ['Update', 'আপডেট করুন'],
+  'downloading': ['Downloading update…', 'আপডেট ডাউনলোড হচ্ছে…'],
+  'installOpenFailed': [
+    'Could not open the installer. Allow "Install unknown apps" for this app and try again.',
+    'ইনস্টলার খোলা গেল না। এই অ্যাপের জন্য "Install unknown apps" অনুমতি দিয়ে আবার চেষ্টা করুন।'
+  ],
+  'updateNetworkFailed': [
+    'Download failed. Check your internet connection and try again.',
+    'ডাউনলোড হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।'
+  ],
+  'updateChecksumFailed': [
+    'The downloaded file was corrupted. Please try again.',
+    'ডাউনলোড করা ফাইলটি নষ্ট হয়ে গেছে। আবার চেষ্টা করুন।'
+  ],
+  'checkUpdate': ['Check for update', 'আপডেট চেক করুন'],
+  'upToDate': ['You have the latest version', 'আপনার কাছে সর্বশেষ ভার্সনই আছে'],
+  'version': ['Version', 'ভার্সন'],
   'licenseKey': ['License key', 'লাইসেন্স কী'],
   'activate': ['Activate', 'চালু করুন'],
   'keyOk': ['Pro activated', 'প্রো চালু হয়েছে'],
