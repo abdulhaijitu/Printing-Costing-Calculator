@@ -46,4 +46,4 @@ echo '</select></label>';
 echo '<button class="btn" type="submit">পেমেন্ট করুন (bKash / Nagad)</button>';
 echo '</form>';
 echo '<p class="meta">পেমেন্টের পর এই পেজে ফিরে এলে আপনার লাইসেন্স কী দেখানো হবে। কী শুধু ওই ফোনেই কাজ করবে।</p>';
-echo '<p class="meta"><a href="./">Privacy Policy</a></p></body></html>';
+echo '<p class="meta"><a href="./">← Home</a> · <a href="privacy.html">Privacy Policy</a></p></body></html>';

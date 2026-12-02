@@ -32,4 +32,4 @@ if ($r['ok']) {
     if ($txn !== '') echo '<p class="meta">Transaction ID: <code>' . h($txn) . '</code></p>';
     echo '<p><a class="btn" href="">আবার চেক করুন</a></p>';
 }
-echo '<p class="meta"><a href="buy.php">ফিরে যান</a></p></body></html>';
+echo '<p class="meta"><a href="buy.php">ফিরে যান</a> · <a href="./">Home</a></p></body></html>';

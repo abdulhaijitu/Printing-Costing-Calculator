@@ -1,64 +1,135 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy — Printing Costing Calculator</title>
+<title>Printing Costing Calculator — প্রিন্টিং কাজের খরচ হিসাব ও PDF কোটেশন</title>
+<meta name="description" content="প্রিন্টিং প্রেসের জন্য অফলাইন অ্যান্ড্রয়েড অ্যাপ: প্লেট, প্রিন্টিং, কাগজ, লেমিনেশনসহ সব খরচ হিসাব করে লাভসহ কাস্টমার মূল্য ও PDF কোটেশন। বাংলা ও ইংরেজি।">
+<link rel="icon" href="icon.png">
 <style>
-  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.6; color: #222; }
-  h1 { font-size: 1.6rem; }
-  h2 { font-size: 1.15rem; margin-top: 2rem; }
-  dl dt { font-weight: 600; }
-  dl dd { margin: 0 0 .5rem 0; }
-  li { margin: .3rem 0; }
-  footer { margin-top: 3rem; font-size: .85rem; color: #666; }
+  :root { --b: #1a73e8; --g: #188038; --bg: #f6f8fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif; color: #222; line-height: 1.7; background: #fff; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 1.25rem; }
+  header { background: linear-gradient(160deg, #1e5aa8, #1a73e8); color: #fff; padding: 3rem 0 2.5rem; }
+  .hero { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+  .hero img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  .hero h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
+  .hero p { margin: 0; font-size: 1.1rem; opacity: .95; }
+  .cta { margin-top: 1.5rem; display: flex; gap: .75rem; flex-wrap: wrap; }
+  .btn { display: inline-block; text-decoration: none; padding: .85rem 1.4rem; border-radius: 10px; font-weight: 600; font-size: 1.05rem; }
+  .btn-w { background: #fff; color: var(--b); }
+  .btn-g { background: var(--g); color: #fff; }
+  .btn-b { background: var(--b); color: #fff; }
+  .meta { color: #555; font-size: .9rem; }
+  header .meta { color: rgba(255,255,255,.85); margin-top: .6rem; }
+  section { padding: 2.25rem 0; }
+  section.alt { background: var(--bg); }
+  h2 { font-size: 1.35rem; margin: 0 0 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .card { background: #fff; border: 1px solid #e3e7ee; border-radius: 12px; padding: 1rem 1.1rem; }
+  .card h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+  .card p { margin: 0; color: #444; font-size: .95rem; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e3e7ee; }
+  th, td { padding: .7rem .9rem; border-bottom: 1px solid #eef1f5; text-align: center; }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: #eef3fb; }
+  .price { font-size: 1.5rem; font-weight: 700; color: var(--g); }
+  ol li { margin: .4rem 0; }
+  code { background: #f3f3f3; padding: .1rem .35rem; border-radius: 4px; font-size: .85rem; word-break: break-all; }
+  footer { padding: 2rem 0; font-size: .9rem; color: #666; border-top: 1px solid #e3e7ee; }
+  footer a { color: var(--b); }
 </style>
 </head>
 <body>
-<h1>Privacy Policy — Printing Costing Calculator</h1>
-<dl>
-  <dt>Effective date</dt><dd>2 December 2026</dd>
-  <dt>Developer</dt><dd>Creation Tech</dd>
-  <dt>Contact</dt><dd>hello@mahjitu.me</dd>
-</dl>
-<p>Printing Costing Calculator ("the App") helps printing businesses estimate job costs and produce PDF quotes. This policy explains what information the App handles and how.</p>
 
-<h2>Summary</h2>
-<ul>
-  <li>The App works fully offline. It does not require an internet connection and does not send any data to us or to third parties.</li>
-  <li>All information you enter stays on your device.</li>
-  <li>We do not collect personal data, usage analytics, crash reports, advertising identifiers, or location.</li>
-  <li>The App contains no advertising and no third-party tracking SDKs.</li>
-</ul>
+<header>
+  <div class="wrap">
+    <div class="hero">
+      <img src="icon.png" alt="">
+      <div>
+        <h1>Printing Costing Calculator</h1>
+        <p>প্রিন্টিং কাজের খরচ হিসাব ও PDF কোটেশন — বাংলা ও ইংরেজি, সম্পূর্ণ অফলাইন</p>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn btn-w" href="#download">⬇ ফ্রি ডাউনলোড (Android)</a>
+      <a class="btn btn-g" href="buy.php">প্রো কিনুন — ৳৫০০ / ১ বছর</a>
+    </div>
+    <p class="meta">বর্তমান ভার্সন 1.2.0 · Android 5.0 বা নতুন · ইন্টারনেট পারমিশন লাগে না</p>
+  </div>
+</header>
 
-<h2>Information you enter in the App</h2>
-<p>You may choose to enter the following, which the App stores in a local database on your device only:</p>
-<ul>
-  <li><strong>Company details:</strong> your business name, address, phone number, and an optional logo image.</li>
-  <li><strong>Rates and settings:</strong> paper, printing, finishing and other cost rates you configure.</li>
-  <li><strong>Estimates:</strong> job details, quantities, and calculated costs you save.</li>
-</ul>
-<p>This data is never transmitted off your device by the App. It is deleted when you clear the App's data or uninstall the App.</p>
+<section>
+  <div class="wrap">
+    <h2>কার জন্য</h2>
+    <p>প্রিন্টিং প্রেস, ডিজাইন হাউস ও প্রিন্ট ব্রোকারদের জন্য। কাস্টমার সামনে দাঁড়িয়ে থাকতে থাকতেই ফোনে পুরো কাজের খরচ বের করুন, লাভ বসান, আর কোটেশন PDF করে WhatsApp বা মেইলে পাঠিয়ে দিন।</p>
+  </div>
+</section>
 
-<h2>Permissions and device features</h2>
-<ul>
-  <li><strong>Photos / media (logo selection):</strong> when you choose to add a company logo, the App opens the system picker so you can select an image. Only the image you pick is read, and a copy is stored locally for use on your quotes. The App does not browse or upload your photo library.</li>
-  <li><strong>Sharing PDFs:</strong> when you tap "Share PDF", the App generates a quote PDF and hands it to the Android share sheet. Where the file goes (email, messaging app, cloud storage, printer) is entirely your choice and is governed by the privacy policy of the app you share it with.</li>
-</ul>
-<p>The App does not request internet, location, contacts, microphone, camera, or background permissions.</p>
+<section class="alt">
+  <div class="wrap">
+    <h2>ফিচার</h2>
+    <div class="grid">
+      <div class="card"><h3>🧮 সব খরচ এক জায়গায়</h3><p>প্লেট, প্রিন্টিং, কাগজ, লেমিনেশন, বাইন্ডিং, ডিজাইন — সেকশন ধরে খরচ যোগ করুন। লাভ % দিলেই মোট খরচ, লাভ, কাস্টমার মূল্য ও প্রতি পিস দাম।</p></div>
+      <div class="card"><h3>⚙️ অটো ক্যালকুলেটর</h3><p>প্লেটের সংখ্যা, মিনিমাম চার্জ বনাম পার-থাউজেন্ড, কাগজ রিম/শীট রেট ও ওয়েস্টেজ %, লেমিনেশন প্রতি বর্গইঞ্চি (গ্লু / ম্যাট / স্পট UV) — অ্যাপ নিজেই হিসাব করে দেয়।</p></div>
+      <div class="card"><h3>📋 নিজের রেট সেট করুন</h3><p>প্লেট, প্রিন্টিং ও লেমিনেশনের রেট আপনার প্রেসের মতো করে একবার সেট করে রাখুন, প্রতিবার আর টাইপ করতে হবে না।</p></div>
+      <div class="card"><h3>📄 PDF কোটেশন</h3><p>এক ট্যাপে কস্ট শিট বা কোটেশন PDF তৈরি করে শেয়ার করুন। প্রো-তে ওয়াটারমার্ক ছাড়া, নিজের কোম্পানির নাম, ঠিকানা ও লোগোসহ।</p></div>
+      <div class="card"><h3>🗂️ এস্টিমেট হিস্ট্রি</h3><p>আগের এস্টিমেট সেভ থাকে, পরে খুলে এডিট করে নতুন কোট বানানো যায়।</p></div>
+      <div class="card"><h3>🔒 অফলাইন ও প্রাইভেট</h3><p>সব ডেটা আপনার ফোনেই থাকে। ইন্টারনেট, অ্যাকাউন্ট বা লগইন কিছুই লাগে না। কোনো বিজ্ঞাপন নেই।</p></div>
+      <div class="card"><h3>🌐 বাংলা / English</h3><p>এক ট্যাপে ভাষা বদলান। সংখ্যাও বাংলায় দেখায়।</p></div>
+    </div>
+  </div>
+</section>
 
-<h2>Children</h2>
-<p>The App is a business tool and is not directed at children under 13. We do not knowingly collect any information from children.</p>
+<section id="pro">
+  <div class="wrap">
+    <h2>ফ্রি বনাম প্রো</h2>
+    <table>
+      <tr><th></th><th>ফ্রি</th><th>প্রো</th></tr>
+      <tr><td>সব হিসাব ও অটো ক্যালকুলেটর</td><td>✓</td><td>✓</td></tr>
+      <tr><td>সেভ করা এস্টিমেট</td><td>১০টি</td><td>সীমাহীন</td></tr>
+      <tr><td>ওয়াটারমার্ক ছাড়া PDF</td><td>✗</td><td>✓</td></tr>
+      <tr><td>কোটে নিজের কোম্পানির নাম ও লোগো</td><td>✗</td><td>✓</td></tr>
+    </table>
+    <p style="margin-top:1.25rem"><span class="price">৳৫০০</span> <span class="meta">/ ১ বছর · bKash / Nagad · এক ফোনের জন্য</span></p>
+    <a class="btn btn-g" href="buy.php">প্রো কিনুন</a>
+    <h3 style="margin-top:1.5rem">প্রো কিনবেন যেভাবে</h3>
+    <ol>
+      <li>অ্যাপে <strong>প্রো-তে আপগ্রেড</strong> পেজে গিয়ে <strong>প্রো কিনুন</strong> ট্যাপ করুন (অথবা ওপরের বাটনে ক্লিক করে অ্যাপে দেখানো <strong>ডিভাইস আইডি</strong> দিন)।</li>
+      <li>bKash / Nagad দিয়ে পেমেন্ট করুন।</li>
+      <li>পেমেন্টের পরই লাইসেন্স কী দেখাবে। <strong>অ্যাপে বসান</strong> ট্যাপ করলেই প্রো চালু, অথবা কী কপি করে অ্যাপে পেস্ট করুন।</li>
+    </ol>
+    <p class="meta">কী শুধু ওই ফোনেই কাজ করে। ফোন বদলালে নতুন কী লাগবে। কী হারিয়ে গেলে ডিভাইস আইডি জানিয়ে <a href="mailto:hello@mahjitu.me">hello@mahjitu.me</a>-এ মেইল করুন।</p>
+  </div>
+</section>
 
-<h2>Data security</h2>
-<p>Because your data stays on your device, its security depends on your device's own protection (screen lock, encryption, backups). We recommend keeping your device secured and backed up.</p>
+<section class="alt" id="download">
+  <div class="wrap">
+    <h2>ডাউনলোড ও ইনস্টল</h2>
+    <a class="btn btn-b" href="https://github.com/abdulhaijitu/Printing-Costing-Calculator/releases/latest/download/PrintingCostingCalculator-v1.2.0.apk">⬇ Android APK ডাউনলোড (v1.2.0, 55 MB)</a>
+    <ol style="margin-top:1rem">
+      <li>ফোনে ওপরের বোতামে ট্যাপ করে APK ডাউনলোড করুন।</li>
+      <li>ডাউনলোড হওয়া ফাইলটা খুলুন।</li>
+      <li>"Install unknown apps" বা "Allow from this source" চাইলে অনুমতি দিন।</li>
+      <li><strong>Install</strong> ট্যাপ করুন।</li>
+    </ol>
+    <p class="meta">ফাইল যাচাই (ঐচ্ছিক) SHA-256: <code>2A5B2AB7E509884F70021FBC41D667E8B32B8070FFDCEA83E1A08A999982F3DA</code><br>
+    পুরোনো ভার্সন ইনস্টল থাকলে ওপরেই নতুনটা বসবে, ডেটা থাকবে। <a href="https://github.com/abdulhaijitu/Printing-Costing-Calculator/releases">সব ভার্সন</a></p>
+  </div>
+</section>
 
-<h2>Changes to this policy</h2>
-<p>If the App adds features that change how data is handled (for example, in-app purchases or cloud backup), we will update this policy and change the effective date above before those features are released.</p>
+<section>
+  <div class="wrap">
+    <h2>যোগাযোগ</h2>
+    <p>প্রশ্ন, সমস্যা বা ফিচার রিকোয়েস্ট: <a href="mailto:hello@mahjitu.me">hello@mahjitu.me</a></p>
+  </div>
+</section>
 
-<h2>Contact</h2>
-<p>Questions about this policy can be sent to: hello@mahjitu.me</p>
-
-<footer>© 2026 Creation Tech</footer>
+<footer>
+  <div class="wrap">
+    <a href="privacy.html">Privacy Policy</a> · <a href="buy.php">প্রো কিনুন</a> · © 2026 Creation Tech
+  </div>
+</footer>
 </body>
 </html>
