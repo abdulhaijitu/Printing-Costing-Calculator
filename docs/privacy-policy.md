@@ -2,7 +2,7 @@
 
 **Effective date:** 2 December 2026
 **Developer:** Creation Tech
-**Contact:** [YOUR-EMAIL@example.com]
+**Contact:** hello@mahjitu.me
 
 Printing Costing Calculator ("the App") helps printing businesses estimate job costs and produce PDF quotes. This policy explains what information the App handles and how.
 
@@ -44,4 +44,4 @@ If the App adds features that change how data is handled (for example, in-app pu
 
 ## Contact
 
-Questions about this policy can be sent to: [YOUR-EMAIL@example.com]
+Questions about this policy can be sent to: hello@mahjitu.me
