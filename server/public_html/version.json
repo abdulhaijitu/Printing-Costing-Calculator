@@ -1,9 +1,9 @@
 {
-    "versionCode":  5,
-    "version":  "1.3.0",
-    "apk":  "https://github.com/abdulhaijitu/Printing-Costing-Calculator/releases/download/v1.3.0/PrintingCostingCalculator-v1.3.0.apk",
-    "sha256":  "21ccf039f8494375f87f2592cf4a31cc423e4604c51c4d235bd2516491d7ae32",
-    "size":  59360691,
-    "notes_bn":  "অ্যাপের ভিতরেই আপডেট: নতুন ভার্সন এলে অ্যাপ নিজেই জানাবে। PDF-এ বাংলা ফন্ট ঠিক করা হয়েছে।",
-    "notes_en":  "In-app updates: the app now tells you when a new version is out. Fixed Bangla text in PDFs."
+    "versionCode":  6,
+    "version":  "1.3.1",
+    "apk":  "https://github.com/abdulhaijitu/Printing-Costing-Calculator/releases/download/v1.3.1/PrintingCostingCalculator-v1.3.1.apk",
+    "sha256":  "42cb00e525f85cddd6310d1af4460b99a5f824b37687d8a1af2b479bb45ba44e",
+    "size":  53921203,
+    "notes_bn":  "PDF কোটেশনে বাংলা লেখা এখন ঠিকমতো দেখায় (কার ও যুক্তাক্ষর)।",
+    "notes_en":  "Bangla text in PDF quotes now renders correctly (vowel signs and conjuncts)."
 }

@@ -5,130 +5,311 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Printing Costing Calculator — প্রিন্টিং কাজের খরচ হিসাব ও PDF কোটেশন</title>
 <meta name="description" content="প্রিন্টিং প্রেসের জন্য অফলাইন অ্যান্ড্রয়েড অ্যাপ: প্লেট, প্রিন্টিং, কাগজ, লেমিনেশনসহ সব খরচ হিসাব করে লাভসহ কাস্টমার মূল্য ও PDF কোটেশন। বাংলা ও ইংরেজি।">
-<link rel="icon" href="icon.png">
+<meta property="og:title" content="Printing Costing Calculator">
+<meta property="og:description" content="প্রিন্টিং কাজের খরচ হিসাব ও PDF কোটেশন — বাংলা ও ইংরেজি, অফলাইন অ্যান্ড্রয়েড অ্যাপ">
+<meta property="og:image" content="https://pcc.ctweb.app/icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root { --b: #1a73e8; --g: #188038; --bg: #f6f8fb; }
+  :root {
+    --navy: #0f2a4a; --blue: #1e5aa8; --blue-2: #1a73e8; --green: #188038; --green-2: #1e9c47;
+    --ink: #1b2430; --muted: #5b6676; --line: #e4e9f0; --bg: #f5f8fc; --card: #ffffff;
+    --r: 16px; --shadow: 0 10px 30px rgba(15, 42, 74, .08);
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif; color: #222; line-height: 1.7; background: #fff; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 1.25rem; }
-  header { background: linear-gradient(160deg, #1e5aa8, #1a73e8); color: #fff; padding: 3rem 0 2.5rem; }
-  .hero { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
-  .hero img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
-  .hero h1 { margin: 0 0 .3rem; font-size: 1.9rem; line-height: 1.25; }
-  .hero p { margin: 0; font-size: 1.1rem; opacity: .95; }
-  .cta { margin-top: 1.5rem; display: flex; gap: .75rem; flex-wrap: wrap; }
-  .btn { display: inline-block; text-decoration: none; padding: .85rem 1.4rem; border-radius: 10px; font-weight: 600; font-size: 1.05rem; }
-  .btn-w { background: #fff; color: var(--b); }
-  .btn-g { background: var(--g); color: #fff; }
-  .btn-b { background: var(--b); color: #fff; }
-  .meta { color: #555; font-size: .9rem; }
-  header .meta { color: rgba(255,255,255,.85); margin-top: .6rem; }
-  section { padding: 2.25rem 0; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Hind Siliguri", "Noto Sans Bengali", "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fff; line-height: 1.75; font-size: 17px; }
+  .en { font-family: Inter, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+  a { color: var(--blue-2); }
+  h1, h2, h3 { line-height: 1.25; margin: 0; }
+  h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; color: var(--navy); }
+  .kicker { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-2); margin-bottom: .5rem; }
+  .lead { color: var(--muted); font-size: 1.08rem; max-width: 640px; margin: .5rem 0 0; }
+  .btn { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; padding: .85rem 1.5rem; border-radius: 12px; font-weight: 700; font-size: 1.02rem; transition: transform .15s, box-shadow .15s, background .15s; white-space: nowrap; }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-primary { background: var(--blue-2); color: #fff; }
+  .btn-primary:hover { background: #1765cc; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { background: var(--green-2); }
+  .btn-ghost { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  .btn-ghost:hover { background: rgba(255,255,255,.22); }
+  .btn-light { background: #fff; color: var(--blue); }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
+  .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--navy); font-weight: 800; font-size: 1.02rem; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
+  nav ul a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  nav ul a:hover { color: var(--blue-2); }
+  nav .btn { padding: .55rem 1.05rem; font-size: .95rem; }
+  @media (max-width: 760px) { nav ul { display: none; } }
+
+  /* hero */
+  header { background: radial-gradient(1200px 600px at 85% -10%, #2b6fd1 0%, transparent 60%), linear-gradient(160deg, #0f2a4a 0%, #1e5aa8 70%, #1a73e8 100%); color: #fff; overflow: hidden; }
+  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 2rem; align-items: center; padding: 4.5rem 0 4rem; }
+  .hero h1 { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 700; letter-spacing: -.01em; }
+  .hero h1 .en { display: block; font-size: .5em; font-weight: 600; opacity: .85; letter-spacing: .02em; margin-bottom: .4rem; }
+  .hero p { font-size: 1.15rem; opacity: .92; max-width: 540px; margin: 1rem 0 0; }
+  .cta { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.8rem; }
+  .hero .meta { margin-top: 1.1rem; font-size: .92rem; opacity: .8; }
+  .badges { display: flex; gap: 1.4rem; flex-wrap: wrap; margin-top: 2rem; font-size: .92rem; opacity: .9; }
+  .badges span { display: inline-flex; align-items: center; gap: .4rem; }
+  .badges svg { width: 18px; height: 18px; }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding: 3rem 0 2.5rem; } .phone-wrap { display: none; } }
+
+  /* phone mockup */
+  .phone-wrap { display: flex; justify-content: center; }
+  .phone { width: 290px; background: #0b1320; border-radius: 38px; padding: 12px; box-shadow: 0 30px 60px rgba(0,0,0,.35), inset 0 0 0 2px #2a3647; transform: rotate(-4deg); }
+  .screen { background: #fff; border-radius: 28px; overflow: hidden; color: var(--ink); font-size: 12.5px; line-height: 1.5; }
+  .bar { background: var(--blue); color: #fff; padding: 14px 14px 10px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .bar small { font-weight: 500; opacity: .85; }
+  .sc { padding: 12px 14px; }
+  .field { border: 1px solid #cfd8e3; border-radius: 8px; padding: 6px 9px; margin: 6px 0; display: flex; justify-content: space-between; color: #334; }
+  .field b { color: var(--ink); }
+  .chip { display: inline-block; background: #e8f0fe; color: var(--blue); border-radius: 999px; padding: 1px 9px; font-size: 11px; font-weight: 600; }
+  .tot { background: #eef7f0; border: 1px solid #cfe8d6; border-radius: 10px; padding: 8px 10px; margin-top: 8px; }
+  .tot div { display: flex; justify-content: space-between; }
+  .tot .big { font-size: 15px; font-weight: 800; color: var(--green); }
+  .pbtn { background: var(--blue-2); color: #fff; text-align: center; border-radius: 9px; padding: 8px; margin-top: 10px; font-weight: 700; }
+
+  /* sections */
+  section { padding: 4.5rem 0; }
   section.alt { background: var(--bg); }
-  h2 { font-size: 1.35rem; margin: 0 0 1rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-  .card { background: #fff; border: 1px solid #e3e7ee; border-radius: 12px; padding: 1rem 1.1rem; }
-  .card h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
-  .card p { margin: 0; color: #444; font-size: .95rem; }
-  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e3e7ee; }
-  th, td { padding: .7rem .9rem; border-bottom: 1px solid #eef1f5; text-align: center; }
-  th:first-child, td:first-child { text-align: left; }
-  th { background: #eef3fb; }
-  .price { font-size: 1.5rem; font-weight: 700; color: var(--g); }
-  ol li { margin: .4rem 0; }
-  code { background: #f3f3f3; padding: .1rem .35rem; border-radius: 4px; font-size: .85rem; word-break: break-all; }
-  footer { padding: 2rem 0; font-size: .9rem; color: #666; border-top: 1px solid #e3e7ee; }
-  footer a { color: var(--b); }
+  .sec-head { text-align: center; max-width: 680px; margin: 0 auto 2.5rem; }
+  .sec-head .lead { margin-left: auto; margin-right: auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.2rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 1.4rem 1.4rem 1.3rem; box-shadow: 0 2px 6px rgba(15,42,74,.04); transition: transform .15s, box-shadow .15s; }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: #e8f0fe; color: var(--blue-2); margin-bottom: .9rem; }
+  .ico svg { width: 24px; height: 24px; }
+  .card h3 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: .35rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .98rem; }
+
+  /* steps */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; counter-reset: s; }
+  .step { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 1.5rem 1.3rem 1.3rem; }
+  .step::before { counter-increment: s; content: counter(s, bengali); position: absolute; top: -16px; left: 1.2rem; width: 34px; height: 34px; border-radius: 50%; background: var(--blue-2); color: #fff; font-weight: 800; display: grid; place-items: center; box-shadow: 0 4px 10px rgba(26,115,232,.35); }
+  .step h3 { font-size: 1.05rem; color: var(--navy); margin: .3rem 0 .3rem; }
+  .step p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+  /* pricing */
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.4rem; max-width: 820px; margin: 0 auto; }
+  .plan { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 1.8rem 1.6rem; position: relative; }
+  .plan.pro { border: 2px solid var(--green); box-shadow: var(--shadow); }
+  .plan .tag { position: absolute; top: -14px; right: 1.2rem; background: var(--green); color: #fff; font-size: .78rem; font-weight: 700; padding: .25rem .8rem; border-radius: 999px; letter-spacing: .04em; }
+  .plan h3 { font-size: 1.25rem; color: var(--navy); }
+  .price { margin: .6rem 0 1rem; font-size: 2.2rem; font-weight: 800; color: var(--navy); line-height: 1; }
+  .price small { font-size: 1rem; font-weight: 500; color: var(--muted); }
+  .plan ul { list-style: none; padding: 0; margin: 0 0 1.4rem; }
+  .plan li { display: flex; gap: .6rem; align-items: flex-start; padding: .38rem 0; border-bottom: 1px dashed var(--line); font-size: .98rem; }
+  .plan li:last-child { border: 0; }
+  .plan li svg { width: 20px; height: 20px; flex: none; margin-top: 3px; }
+  .ok { color: var(--green); } .no { color: #b0b8c4; }
+  .plan .btn { width: 100%; justify-content: center; }
+  .note { text-align: center; color: var(--muted); font-size: .92rem; margin-top: 1.4rem; }
+
+  /* download */
+  .dl { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2.5rem; align-items: start; }
+  @media (max-width: 760px) { .dl { grid-template-columns: 1fr; } }
+  ol.inst { padding-left: 1.3rem; margin: 1rem 0 0; }
+  ol.inst li { margin: .5rem 0; padding-left: .2rem; }
+  code { background: #eef2f7; padding: .12rem .4rem; border-radius: 5px; font-size: .85rem; word-break: break-all; }
+  .sha { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; font-size: .9rem; color: var(--muted); }
+  .sha b { color: var(--ink); }
+
+  /* faq */
+  details { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1.2rem; margin: .7rem 0; }
+  summary { cursor: pointer; font-weight: 600; color: var(--navy); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::after { content: "+"; font-size: 1.4rem; color: var(--blue-2); font-weight: 400; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: .6rem 0 .2rem; color: var(--muted); }
+
+  footer { background: var(--navy); color: #c8d3e0; padding: 2.5rem 0; font-size: .93rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+  footer a { color: #fff; text-decoration: none; margin-left: 1.2rem; }
+  footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 
-<header>
+<nav>
   <div class="wrap">
-    <div class="hero">
-      <img src="icon.png" alt="">
-      <div>
-        <h1>Printing Costing Calculator</h1>
-        <p>প্রিন্টিং কাজের খরচ হিসাব ও PDF কোটেশন — বাংলা ও ইংরেজি, সম্পূর্ণ অফলাইন</p>
+    <a class="brand" href="#"><img src="icon-192.png" alt=""><span class="en">Printing Costing Calculator</span></a>
+    <ul>
+      <li><a href="#features">ফিচার</a></li>
+      <li><a href="#how">যেভাবে কাজ করে</a></li>
+      <li><a href="#pricing">দাম</a></li>
+      <li><a href="#faq">প্রশ্নোত্তর</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#download">ডাউনলোড</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <h1><span class="en">Printing Costing Calculator</span>প্রিন্টিং কাজের খরচ হিসাব,<br>কোটেশন এক ট্যাপে</h1>
+      <p>প্লেট, প্রিন্টিং, কাগজ, লেমিনেশন — সব খরচ যোগ করুন, লাভ বসান, কাস্টমার মূল্য পান আর PDF কোটেশন পাঠিয়ে দিন। সম্পূর্ণ অফলাইন, বাংলা ও ইংরেজি।</p>
+      <div class="cta">
+        <a class="btn btn-light" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>ফ্রি ডাউনলোড (Android)</a>
+        <a class="btn btn-ghost" href="#pricing">প্রো — ৳৫০০ / বছর</a>
+      </div>
+      <div class="badges">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Android 5.0+</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>অফলাইনে কাজ করে</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>বিজ্ঞাপনমুক্ত</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>ভার্সন 1.3.1</span>
       </div>
     </div>
-    <div class="cta">
-      <a class="btn btn-w" href="#download">⬇ ফ্রি ডাউনলোড (Android)</a>
-      <a class="btn btn-g" href="#pro">প্রো — ৳৫০০ / ১ বছর</a>
+    <div class="phone-wrap" aria-hidden="true">
+      <div class="phone"><div class="screen">
+        <div class="bar">নতুন এস্টিমেট <small>৳</small></div>
+        <div class="sc">
+          <div class="field"><span>কাস্টমার</span><b>রহমান প্রেস</b></div>
+          <div class="field"><span>কাজ</span><b>ভিজিটিং কার্ড</b></div>
+          <div class="field"><span>পরিমাণ</span><b>৫,০০০ পিস</b></div>
+          <div style="margin:8px 0 4px"><span class="chip">প্লেট</span> <span class="chip">প্রিন্টিং</span> <span class="chip">কাগজ</span> <span class="chip">লেমিনেশন</span></div>
+          <div class="field"><span>প্লেট × ৪</span><b>৳ ১,২০০</b></div>
+          <div class="field"><span>প্রিন্টিং</span><b>৳ ১,৬০০</b></div>
+          <div class="field"><span>আর্ট কার্ড ৩০০ gsm</span><b>৳ ৩,৭৫০</b></div>
+          <div class="field"><span>ম্যাট লেমিনেশন</span><b>৳ ৯৫০</b></div>
+          <div class="tot">
+            <div><span>মোট খরচ</span><b>৳ ৭,৫০০</b></div>
+            <div><span>লাভ (২০%)</span><b>৳ ১,৫০০</b></div>
+            <div><span>কাস্টমার মূল্য</span><span class="big">৳ ৯,০০০</span></div>
+          </div>
+          <div class="pbtn">PDF কোটেশন শেয়ার</div>
+        </div>
+      </div></div>
     </div>
-    <p class="meta">বর্তমান ভার্সন 1.3.0 · Android 5.0 বা নতুন · একবার ইনস্টল করলে পরের আপডেট অ্যাপের ভিতর থেকেই</p>
   </div>
 </header>
 
-<section>
+<section id="features">
   <div class="wrap">
-    <h2>কার জন্য</h2>
-    <p>প্রিন্টিং প্রেস, ডিজাইন হাউস ও প্রিন্ট ব্রোকারদের জন্য। কাস্টমার সামনে দাঁড়িয়ে থাকতে থাকতেই ফোনে পুরো কাজের খরচ বের করুন, লাভ বসান, আর কোটেশন PDF করে WhatsApp বা মেইলে পাঠিয়ে দিন।</p>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <h2>ফিচার</h2>
+    <div class="sec-head">
+      <span class="kicker">ফিচার</span>
+      <h2>প্রেসের হিসাবের জন্য যা যা দরকার</h2>
+      <p class="lead">কাস্টমার সামনে দাঁড়িয়ে থাকতে থাকতেই ফোনে পুরো কাজের খরচ, লাভ আর কোটেশন।</p>
+    </div>
     <div class="grid">
-      <div class="card"><h3>🧮 সব খরচ এক জায়গায়</h3><p>প্লেট, প্রিন্টিং, কাগজ, লেমিনেশন, বাইন্ডিং, ডিজাইন — সেকশন ধরে খরচ যোগ করুন। লাভ % দিলেই মোট খরচ, লাভ, কাস্টমার মূল্য ও প্রতি পিস দাম।</p></div>
-      <div class="card"><h3>⚙️ অটো ক্যালকুলেটর</h3><p>প্লেটের সংখ্যা, মিনিমাম চার্জ বনাম পার-থাউজেন্ড, কাগজ রিম/শীট রেট ও ওয়েস্টেজ %, লেমিনেশন প্রতি বর্গইঞ্চি (গ্লু / ম্যাট / স্পট UV) — অ্যাপ নিজেই হিসাব করে দেয়।</p></div>
-      <div class="card"><h3>📋 নিজের রেট সেট করুন</h3><p>প্লেট, প্রিন্টিং ও লেমিনেশনের রেট আপনার প্রেসের মতো করে একবার সেট করে রাখুন, প্রতিবার আর টাইপ করতে হবে না।</p></div>
-      <div class="card"><h3>📄 PDF কোটেশন</h3><p>এক ট্যাপে কস্ট শিট বা কোটেশন PDF তৈরি করে শেয়ার করুন। প্রো-তে ওয়াটারমার্ক ছাড়া, নিজের কোম্পানির নাম, ঠিকানা ও লোগোসহ।</p></div>
-      <div class="card"><h3>🗂️ এস্টিমেট হিস্ট্রি</h3><p>আগের এস্টিমেট সেভ থাকে, পরে খুলে এডিট করে নতুন কোট বানানো যায়।</p></div>
-      <div class="card"><h3>🔒 অফলাইন ও প্রাইভেট</h3><p>সব ডেটা আপনার ফোনেই থাকে। অ্যাকাউন্ট বা লগইন লাগে না; ইন্টারনেট শুধু নতুন ভার্সন চেক করতে। কোনো বিজ্ঞাপন নেই।</p></div>
-      <div class="card"><h3>🔄 অ্যাপের ভিতরেই আপডেট</h3><p>নতুন ভার্সন এলে অ্যাপ নিজেই জানায়; "আপডেট করুন" চাপলে ডাউনলোড হয়ে ইনস্টলার খোলে। ডেটা ও প্রো লাইসেন্স থাকে।</p></div>
-      <div class="card"><h3>🌐 বাংলা / English</h3><p>এক ট্যাপে ভাষা বদলান। সংখ্যাও বাংলায় দেখায়।</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M16 14h0M8 18h2M12 18h2M16 18h0"/></svg></div><h3>সব খরচ এক জায়গায়</h3><p>প্লেট, প্রিন্টিং, কাগজ, লেমিনেশন, বাইন্ডিং, ডিজাইন — সেকশন ধরে খরচ যোগ করুন। লাভ % দিলেই মোট খরচ, লাভ, কাস্টমার মূল্য ও প্রতি পিস দাম।</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div><h3>অটো ক্যালকুলেটর</h3><p>প্লেটের সংখ্যা, মিনিমাম চার্জ বনাম পার-থাউজেন্ড, কাগজ রিম/শীট ও ওয়েস্টেজ %, লেমিনেশন প্রতি বর্গইঞ্চি (গ্লু / ম্যাট / স্পট UV) — হিসাব অ্যাপই করে।</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg></div><h3>নিজের রেট, একবার সেট</h3><p>প্লেট, প্রিন্টিং ও লেমিনেশনের রেট আপনার প্রেসের মতো করে সেভ রাখুন। প্রতিবার আর টাইপ করতে হবে না।</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div><h3>PDF কোটেশন</h3><p>এক ট্যাপে কস্ট শিট বা কোটেশন PDF বানিয়ে WhatsApp, মেইল বা প্রিন্টে পাঠান। প্রো-তে ওয়াটারমার্ক ছাড়া, নিজের কোম্পানির নাম, ঠিকানা ও লোগোসহ।</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg></div><h3>এস্টিমেট হিস্ট্রি</h3><p>আগের এস্টিমেট সেভ থাকে। পরে খুলে এডিট করে একই কাস্টমারের জন্য নতুন কোট মিনিটেই।</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>অফলাইন ও প্রাইভেট</h3><p>সব ডেটা আপনার ফোনেই থাকে। অ্যাকাউন্ট, লগইন বা বিজ্ঞাপন নেই। ইন্টারনেট শুধু নতুন ভার্সন চেক করতে।</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><h3>বাংলা / English</h3><p>এক ট্যাপে ভাষা বদলান। সংখ্যা, তারিখ, কোটেশন — সবই বাংলায় দেখায়।</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></div><h3>অ্যাপের ভিতরেই আপডেট</h3><p>নতুন ভার্সন এলে অ্যাপ নিজেই জানায়; "আপডেট করুন" চাপলে ডাউনলোড হয়ে ইনস্টলার খোলে। ডেটা ও প্রো লাইসেন্স থাকে।</p></div>
     </div>
   </div>
 </section>
 
-<section id="pro">
+<section class="alt" id="how">
   <div class="wrap">
-    <h2>ফ্রি বনাম প্রো</h2>
-    <table>
-      <tr><th></th><th>ফ্রি</th><th>প্রো</th></tr>
-      <tr><td>সব হিসাব ও অটো ক্যালকুলেটর</td><td>✓</td><td>✓</td></tr>
-      <tr><td>সেভ করা এস্টিমেট</td><td>১০টি</td><td>সীমাহীন</td></tr>
-      <tr><td>ওয়াটারমার্ক ছাড়া PDF</td><td>✗</td><td>✓</td></tr>
-      <tr><td>কোটে নিজের কোম্পানির নাম ও লোগো</td><td>✗</td><td>✓</td></tr>
-    </table>
-    <p style="margin-top:1.25rem"><span class="price">৳৫০০</span> <span class="meta">/ ১ বছর · bKash / Nagad · এক ফোনের জন্য</span></p>
-    <p>প্রো কেনা হয় অ্যাপের ভিতর থেকে। আগে অ্যাপটি <a href="#download">ডাউনলোড</a> করে ইনস্টল করুন, তারপর:</p>
-    <ol>
-      <li>অ্যাপের ওপরে ডান পাশের 👑 আইকনে ট্যাপ করে <strong>প্রো-তে আপগ্রেড</strong> পেজে যান, সেখানে <strong>প্রো কিনুন</strong> ট্যাপ করুন।</li>
-      <li>bKash / Nagad দিয়ে পেমেন্ট করুন।</li>
-      <li>পেমেন্টের পরই লাইসেন্স কী দেখাবে। <strong>অ্যাপে বসান</strong> ট্যাপ করলেই প্রো চালু, অথবা কী কপি করে অ্যাপে পেস্ট করুন।</li>
-    </ol>
-    <p class="meta">কী শুধু ওই ফোনেই কাজ করে। ফোন বদলালে নতুন কী লাগবে। কী হারিয়ে গেলে ডিভাইস আইডি জানিয়ে <a href="mailto:hello@mahjitu.me">hello@mahjitu.me</a>-এ মেইল করুন।</p>
+    <div class="sec-head">
+      <span class="kicker">যেভাবে কাজ করে</span>
+      <h2>এস্টিমেট থেকে কোটেশন, চার ধাপে</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>কাজের তথ্য দিন</h3><p>কাস্টমারের নাম, কাজ / প্রোডাক্ট আর পরিমাণ লিখুন।</p></div>
+      <div class="step"><h3>খরচ যোগ করুন</h3><p>প্লেট, প্রিন্টিং, কাগজ, লেমিনেশন — অটো ক্যালকুলেটর বা সরাসরি টাকায়।</p></div>
+      <div class="step"><h3>লাভ % বসান</h3><p>মোট খরচ, লাভ, কাস্টমার মূল্য ও প্রতি পিস দাম সাথে সাথেই।</p></div>
+      <div class="step"><h3>PDF শেয়ার করুন</h3><p>কোটেশন PDF বানিয়ে WhatsApp, মেইল বা প্রিন্টারে পাঠিয়ে দিন।</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">দাম</span>
+      <h2>ফ্রি দিয়ে শুরু করুন, দরকার হলে প্রো</h2>
+      <p class="lead">সব হিসাব ফ্রি-তেই। প্রো শুধু প্রফেশনাল কোটেশন আর সীমাহীন হিস্ট্রির জন্য।</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>ফ্রি</h3>
+        <div class="price">৳০ <small>/ চিরদিন</small></div>
+        <ul>
+          <li><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>সব হিসাব ও অটো ক্যালকুলেটর</li>
+          <li><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>নিজের রেট সেট করা</li>
+          <li><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>১০টি এস্টিমেট সেভ</li>
+          <li><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>PDF কোটেশন (ওয়াটারমার্কসহ)</li>
+          <li><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>কোটে নিজের কোম্পানির নাম ও লোগো</li>
+        </ul>
+        <a class="btn btn-primary" href="#download">ফ্রি ডাউনলোড</a>
+      </div>
+      <div class="plan pro">
+        <span class="tag">জনপ্রিয়</span>
+        <h3>প্রো</h3>
+        <div class="price">৳৫০০ <small>/ ১ বছর · এক ফোন</small></div>
+        <ul>
+          <li><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>ফ্রি-র সবকিছু</li>
+          <li><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>সীমাহীন এস্টিমেট সেভ</li>
+          <li><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>ওয়াটারমার্ক ছাড়া PDF</li>
+          <li><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>কোটে নিজের কোম্পানির নাম, ঠিকানা ও লোগো</li>
+          <li><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>bKash / Nagad-এ পেমেন্ট, সাথে সাথেই চালু</li>
+        </ul>
+        <a class="btn btn-green" href="#faq-pro">অ্যাপ থেকে কিনুন</a>
+      </div>
+    </div>
+    <p class="note">প্রো কেনা হয় অ্যাপের ভিতর থেকে: 👑 আইকন → <b>প্রো-তে আপগ্রেড</b> → <b>প্রো কিনুন</b>। লাইসেন্স শুধু ওই ফোনেই চলে।</p>
   </div>
 </section>
 
 <section class="alt" id="download">
   <div class="wrap">
-    <h2>ডাউনলোড ও ইনস্টল</h2>
-    <a class="btn btn-b" href="https://github.com/abdulhaijitu/Printing-Costing-Calculator/releases/latest/download/PrintingCostingCalculator-v1.3.0.apk">⬇ Android APK ডাউনলোড (v1.3.0, 57 MB)</a>
-    <ol style="margin-top:1rem">
-      <li>ফোনে ওপরের বোতামে ট্যাপ করে APK ডাউনলোড করুন।</li>
-      <li>ডাউনলোড হওয়া ফাইলটা খুলুন।</li>
-      <li>"Install unknown apps" বা "Allow from this source" চাইলে অনুমতি দিন।</li>
-      <li><strong>Install</strong> ট্যাপ করুন।</li>
-    </ol>
-    <p class="meta">ফাইল যাচাই (ঐচ্ছিক) SHA-256: <code>21CCF039F8494375F87F2592CF4A31CC423E4604C51C4D235BD2516491D7AE32</code><br>
-    পুরোনো ভার্সন ইনস্টল থাকলে ওপরেই নতুনটা বসবে, ডেটা থাকবে। 1.3.0 থেকে অ্যাপ নিজেই নতুন ভার্সন জানায়। <a href="https://github.com/abdulhaijitu/Printing-Costing-Calculator/releases">সব ভার্সন</a></p>
+    <div class="sec-head">
+      <span class="kicker">ডাউনলোড</span>
+      <h2>Android-এ ইনস্টল করুন</h2>
+      <p class="lead">Play Store লাগে না। APK ডাউনলোড করে ইনস্টল করুন; এর পরের আপডেট অ্যাপ নিজেই জানাবে।</p>
+    </div>
+    <div class="dl">
+      <div>
+        <a class="btn btn-primary" href="https://github.com/abdulhaijitu/Printing-Costing-Calculator/releases/latest/download/PrintingCostingCalculator-v1.3.1.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>APK ডাউনলোড — v1.3.1 (52 MB)</a>
+        <ol class="inst">
+          <li>ফোনে ওপরের বোতামে ট্যাপ করে APK ডাউনলোড করুন।</li>
+          <li>ডাউনলোড হওয়া ফাইলটা খুলুন।</li>
+          <li>"Install unknown apps" বা "Allow from this source" চাইলে অনুমতি দিন।</li>
+          <li><b>Install</b> ট্যাপ করুন। পুরোনো ভার্সন থাকলে ওপরেই বসবে, ডেটা থাকবে।</li>
+        </ol>
+      </div>
+      <div class="sha">
+        <b>ফাইল যাচাই (ঐচ্ছিক)</b><br>
+        SHA-256:<br><code>42CB00E525F85CDDD6310D1AF4460B99A5F824B37687D8A1AF2B479BB45BA44E</code>
+        <p style="margin:.8rem 0 0">Android 5.0 বা নতুন · <a href="https://github.com/abdulhaijitu/Printing-Costing-Calculator/releases">সব ভার্সন ও পরিবর্তনের তালিকা</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2>যোগাযোগ</h2>
-    <p>প্রশ্ন, সমস্যা বা ফিচার রিকোয়েস্ট: <a href="mailto:hello@mahjitu.me">hello@mahjitu.me</a></p>
+<section id="faq">
+  <div class="wrap" style="max-width:800px">
+    <div class="sec-head">
+      <span class="kicker">প্রশ্নোত্তর</span>
+      <h2>সাধারণ প্রশ্ন</h2>
+    </div>
+    <details id="faq-pro" open><summary>প্রো কিনব কীভাবে?</summary><p>অ্যাপের ওপরে ডান পাশের 👑 আইকনে ট্যাপ করে <b>প্রো-তে আপগ্রেড</b> পেজে যান, <b>প্রো কিনুন</b> চাপুন। ব্রাউজারে bKash / Nagad দিয়ে ৳৫০০ পেমেন্ট করলে সাথে সাথেই লাইসেন্স কী দেখাবে; <b>অ্যাপে বসান</b> ট্যাপ করলেই প্রো চালু। চাইলে কী কপি করে অ্যাপে পেস্টও করা যায়।</p></details>
+    <details><summary>ডিভাইস আইডি কী? লাইসেন্স কি অন্য ফোনে চলবে?</summary><p>ডিভাইস আইডি অ্যাপের বানানো ৮ অক্ষরের একটা কোড (যেমন 7K3F-Q9ZA), যেটা প্রো-তে আপগ্রেড পেজে দেখায়। লাইসেন্স কী এই আইডির সাথে বাঁধা, তাই শুধু ওই ফোনেই চলে। ফোন বদলালে নতুন কী লাগবে।</p></details>
+    <details><summary>কী হারিয়ে ফেললে?</summary><p>ডিভাইস আইডি জানিয়ে <a href="mailto:hello@mahjitu.me">hello@mahjitu.me</a>-এ মেইল করুন; আমরা আপনার কী আবার পাঠিয়ে দেব।</p></details>
+    <details><summary>অ্যাপে ইন্টারনেট লাগে?</summary><p>না। হিসাব, সেভ, PDF — সব অফলাইনে। ইন্টারনেট শুধু নতুন ভার্সন চেক করতে (দিনে একবার) আর প্রো কেনার পেমেন্ট পেজ খুলতে। আপনার ডেটা কখনো ফোনের বাইরে যায় না। বিস্তারিত <a href="privacy.html">প্রাইভেসি পলিসিতে</a>।</p></details>
+    <details><summary>Play Store-এ নেই কেন?</summary><p>অ্যাপটি সরাসরি APK হিসেবে দেওয়া হয়, যাতে Play Store-এর ফি বা নিয়মের বাইরে থেকে দ্রুত আপডেট দেওয়া যায়। APK-টি ডেভেলপারের সার্টিফিকেট দিয়ে সাইন করা; চাইলে SHA-256 মিলিয়ে নিতে পারেন।</p></details>
+    <details><summary>আপডেট কীভাবে পাব?</summary><p>1.3.0 থেকে অ্যাপ নিজেই নতুন ভার্সন জানায়। ডায়ালগে <b>আপডেট করুন</b> চাপলে ডাউনলোড হয়ে ইনস্টলার খোলে; শুধু Install ট্যাপ করুন। প্রো-তে আপগ্রেড পেজে <b>আপডেট চেক করুন</b> বাটনও আছে।</p></details>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <a href="privacy.html">Privacy Policy</a> · © 2026 Creation Tech
+    <div><b style="color:#fff" class="en">Printing Costing Calculator</b> · © 2026 Creation Tech</div>
+    <div><a href="mailto:hello@mahjitu.me">যোগাযোগ</a><a href="privacy.html">Privacy Policy</a><a href="https://github.com/abdulhaijitu/Printing-Costing-Calculator/releases">সব ভার্সন</a></div>
   </div>
 </footer>
 </body>
