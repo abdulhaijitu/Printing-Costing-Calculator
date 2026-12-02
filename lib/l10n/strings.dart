@@ -15,7 +15,21 @@ const Map<String, List<String>> _s = {
   'customer': ['Customer', 'কাস্টমারের নাম'],
   'job': ['Job / product', 'কাজ / প্রোডাক্ট'],
   'quantity': ['Quantity (pcs)', 'পরিমাণ (পিস)'],
-  'profit': ['Profit %', 'লাভ %'],
+  'profit': ['Profit', 'লাভ'],
+  'profitPct': ['%', '%'],
+  'profitFixedAmt': ['Fixed ৳', 'ফিক্সড ৳'],
+  'fixed': ['fixed', 'ফিক্সড'],
+  'paperRates': ['Paper rates', 'কাগজের রেট'],
+  'paperRatesHint': [
+    'Save the papers you buy often; pick one when adding a paper cost.',
+    'যে কাগজ প্রায়ই কেনেন সেগুলো সেভ রাখুন; কাগজের খরচ যোগ করার সময় বেছে নিলেই রেট বসে যাবে।'
+  ],
+  'addPaper': ['Add paper', 'কাগজ যোগ করুন'],
+  'editPaper': ['Edit paper', 'কাগজ এডিট'],
+  'paperName': ['Paper name (e.g. Art card 300gsm 23x36)', 'কাগজের নাম (যেমন আর্ট কার্ড 300gsm 23x36)'],
+  'noPapers': ['No saved papers yet', 'এখনও কোনো কাগজ সেভ করা নেই'],
+  'pickPaper': ['Saved paper', 'সেভ করা কাগজ'],
+  'manualRate': ['Enter rate manually', 'রেট নিজে লিখুন'],
   'addItem': ['Add cost item', 'খরচ যোগ করুন'],
   'noItems': ['No cost items added', 'কোনো খরচ যোগ করা হয়নি'],
   'section': ['Section', 'সেকশন'],
@@ -184,6 +198,14 @@ class L10n {
   }
 
   static String money(double v) => '৳ ${num(v)}';
+
+  /// ASCII number for text fields: "20" not "20.0", "0.004" not "4.0E-3".
+  static String plain(double v) {
+    if (v == v.roundToDouble() && v.abs() < 1e15) return v.toInt().toString();
+    var s = v.toStringAsFixed(4);
+    s = s.replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '');
+    return s;
+  }
 
   /// Per-unit prices under 1 show more decimals for accuracy.
   static String perUnit(double v) =>

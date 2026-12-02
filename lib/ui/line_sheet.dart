@@ -38,6 +38,7 @@ class _LineSheetState extends State<LineSheet> {
   String _machine = kMachines.first;
   String _lam = kLamTypes.first;
   bool _paperReam = true;
+  int? _paperIdx; // index into app.rates.papers, null = manual rate
   final _plates = TextEditingController(text: '1');
   final _w = TextEditingController();
   final _h = TextEditingController();
@@ -119,7 +120,7 @@ class _LineSheetState extends State<LineSheet> {
   Widget _drop<T>(String label, T value, List<T> items, String Function(T) name,
           ValueChanged<T> onChanged) =>
       DropdownButtonFormField<T>(
-        value: value,
+        initialValue: value,
         decoration: InputDecoration(labelText: label),
         items: [
           for (final i in items)
@@ -152,7 +153,37 @@ class _LineSheetState extends State<LineSheet> {
           ]),
         ];
       case 'paper':
+        final papers = app.rates.papers;
         return [
+          if (papers.isNotEmpty) ...[
+            DropdownButtonFormField<int>(
+              initialValue: _paperIdx ?? -1,
+              isExpanded: true,
+              decoration: InputDecoration(labelText: L10n.t('pickPaper')),
+              items: [
+                DropdownMenuItem(value: -1, child: Text(L10n.t('manualRate'))),
+                for (var i = 0; i < papers.length; i++)
+                  DropdownMenuItem(
+                    value: i,
+                    child: Text(
+                        '${papers[i].name} — ${L10n.money(papers[i].rate)}/${L10n.t(papers[i].perReam ? 'ream' : 'sheet')}',
+                        overflow: TextOverflow.ellipsis),
+                  ),
+              ],
+              onChanged: (v) => setState(() {
+                if (v == null || v < 0) {
+                  _paperIdx = null;
+                  return;
+                }
+                final p = papers[v];
+                _paperIdx = v;
+                _paperReam = p.perReam;
+                _rate.text = L10n.plain(p.rate);
+                if (_note.text.trim().isEmpty) _note.text = p.name;
+              }),
+            ),
+            const SizedBox(height: 8),
+          ],
           _drop<bool>(L10n.t('paperUnit'), _paperReam, const [true, false],
               (b) => L10n.t(b ? 'ream' : 'sheet'),
               (v) => setState(() => _paperReam = v)),

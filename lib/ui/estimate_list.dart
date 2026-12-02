@@ -44,7 +44,7 @@ class EstimateList extends StatelessWidget {
       separatorBuilder: (_, __) => const Divider(height: 1),
       itemBuilder: (ctx, i) {
         final e = items[i];
-        final s = summarize(e.lines, e.profitPercent, e.quantity);
+        final s = summarizeEstimate(e);
         return ListTile(
           title: Text(e.customer),
           subtitle: Text('${e.job} • ${L10n.date(e.createdAt)}'),

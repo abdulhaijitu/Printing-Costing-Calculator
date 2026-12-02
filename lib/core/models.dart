@@ -22,7 +22,11 @@ class Estimate {
   final String job;
   final int quantity;
   final List<CostLine> lines;
+
+  /// Profit as a percentage of total cost, or a fixed amount in taka when
+  /// [profitFixed] is true. The field name is historical (stored JSON).
   final double profitPercent;
+  final bool profitFixed;
   final DateTime createdAt;
 
   const Estimate({
@@ -32,8 +36,13 @@ class Estimate {
     required this.quantity,
     required this.lines,
     required this.profitPercent,
+    this.profitFixed = false,
     required this.createdAt,
   });
+
+  /// Human label for the profit line: "20%" or "fixed".
+  String profitLabel(String fixedWord, String Function(double) num) =>
+      profitFixed ? fixedWord : '${num(profitPercent)}%';
 
   Estimate copyWith({
     int? id,
@@ -42,6 +51,7 @@ class Estimate {
     int? quantity,
     List<CostLine>? lines,
     double? profitPercent,
+    bool? profitFixed,
   }) =>
       Estimate(
         id: id ?? this.id,
@@ -50,6 +60,7 @@ class Estimate {
         quantity: quantity ?? this.quantity,
         lines: lines ?? this.lines,
         profitPercent: profitPercent ?? this.profitPercent,
+        profitFixed: profitFixed ?? this.profitFixed,
         createdAt: createdAt,
       );
 
@@ -58,6 +69,7 @@ class Estimate {
         'job': job,
         'quantity': quantity,
         'profitPercent': profitPercent,
+        'profitFixed': profitFixed,
         'createdAt': createdAt.toIso8601String(),
         'lines': lines.map((l) => l.toJson()).toList(),
       };
@@ -68,6 +80,7 @@ class Estimate {
         job: j['job'] as String? ?? '',
         quantity: (j['quantity'] as num?)?.toInt() ?? 0,
         profitPercent: (j['profitPercent'] as num?)?.toDouble() ?? 0,
+        profitFixed: j['profitFixed'] == true,
         createdAt:
             DateTime.tryParse(j['createdAt'] as String? ?? '') ?? DateTime.now(),
         lines: ((j['lines'] as List?) ?? [])

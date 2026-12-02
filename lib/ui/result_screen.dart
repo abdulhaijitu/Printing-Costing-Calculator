@@ -35,7 +35,7 @@ class _ResultScreenState extends State<ResultScreen> {
   @override
   Widget build(BuildContext context) {
     final e = widget.estimate;
-    final s = summarize(e.lines, e.profitPercent, e.quantity);
+    final s = summarizeEstimate(e);
     final tt = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(title: Text(L10n.t('quote')), actions: [
@@ -76,7 +76,7 @@ class _ResultScreenState extends State<ResultScreen> {
               padding: const EdgeInsets.all(16),
               child: Column(children: [
                 _row(L10n.t('totalCost'), L10n.money(s.total)),
-                _row('${L10n.t('profitAmt')} (${L10n.num(e.profitPercent)}%)',
+                _row('${L10n.t('profitAmt')} (${e.profitLabel(L10n.t('fixed'), L10n.num)})',
                     L10n.money(s.profit)),
                 const Divider(),
                 _row(L10n.t('custPrice'), L10n.money(s.price), big: true),

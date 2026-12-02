@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:printing_costing_calculator/core/calculator.dart';
 import 'package:printing_costing_calculator/core/models.dart';
@@ -20,6 +22,47 @@ void main() {
     expect(s.profit, 980);
     expect(s.price, 5880);
     expect(s.perUnit, closeTo(5.88, 1e-9));
+  });
+
+  test('fixed profit is added as-is, not as a percentage', () {
+    final lines = [const CostLine(section: 'design', amount: 4900)];
+    final s = summarize(lines, 500, 1000, fixed: true);
+    expect(s.profit, 500);
+    expect(s.price, 5400);
+    final e = Estimate(
+      customer: 'a',
+      job: 'b',
+      quantity: 10,
+      profitPercent: 500,
+      profitFixed: true,
+      createdAt: DateTime(2026, 1, 1),
+      lines: lines,
+    );
+    expect(summarizeEstimate(e).price, 5400);
+    final back = Estimate.fromJson(1, e.toJson());
+    expect(back.profitFixed, isTrue);
+    expect(back.profitLabel('fixed', (v) => '$v'), 'fixed');
+    // Old estimates without the flag still mean percent.
+    final old = Estimate.fromJson(2, e.toJson()..remove('profitFixed'));
+    expect(old.profitFixed, isFalse);
+  });
+
+  test('paper rates round trip and ignore junk entries', () {
+    final r = Rates.defaults().copyWith(papers: const [
+      PaperRate(name: 'Art card 300gsm', rate: 4800),
+      PaperRate(name: 'Offset 80gsm', rate: 9.5, perReam: false),
+    ]);
+    // Round-trip through real JSON, then append junk the way a hand-edited
+    // or corrupted store might.
+    final j = jsonDecode(jsonEncode(r.toJson())) as Map<String, dynamic>;
+    (j['papers'] as List).add({'name': '', 'rate': 1});
+    (j['papers'] as List).add('junk');
+    final back = Rates.fromJson(j);
+    expect(back.papers.length, 2);
+    expect(back.papers[0].perReam, isTrue);
+    expect(back.papers[1].rate, 9.5);
+    expect(back.papers[1].perReam, isFalse);
+    expect(Rates.fromJson({}).papers, isEmpty);
   });
 
   test('no quantity -> no per unit price', () {

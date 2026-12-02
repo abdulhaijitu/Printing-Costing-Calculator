@@ -60,15 +60,21 @@ double laminationCost(double ratePerSqIn, double w, double h, int qty) =>
 double paperCost(double unitRate, double units, {double wastagePercent = 0}) =>
     round2(_safe(unitRate * units * (1 + wastagePercent / 100)));
 
-CostSummary summarize(
-    List<CostLine> lines, double profitPercent, int quantity) {
+/// [profit] is a percentage of the total cost, or a fixed taka amount when
+/// [fixed] is true.
+CostSummary summarize(List<CostLine> lines, double profit, int quantity,
+    {bool fixed = false}) {
   double total = 0;
   for (final l in lines) {
     total += _safe(l.amount);
   }
   total = round2(total);
-  final profit = round2(total * _safe(profitPercent) / 100);
-  final price = round2(total + profit);
+  final profitAmt =
+      fixed ? round2(_safe(profit)) : round2(total * _safe(profit) / 100);
+  final price = round2(total + profitAmt);
   final perUnit = quantity > 0 ? price / quantity : null;
-  return CostSummary(total, profit, price, perUnit);
+  return CostSummary(total, profitAmt, price, perUnit);
 }
+
+CostSummary summarizeEstimate(Estimate e) =>
+    summarize(e.lines, e.profitPercent, e.quantity, fixed: e.profitFixed);

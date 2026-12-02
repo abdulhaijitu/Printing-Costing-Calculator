@@ -120,7 +120,7 @@ Future<Image?> _decodeLogo(String? b64) async {
 
 Future<List<QuotePage>> renderQuotePages(Estimate e,
     {required bool isPro, CompanyProfile? company}) async {
-  final s = summarize(e.lines, e.profitPercent, e.quantity);
+  final s = summarizeEstimate(e);
   final showCompany = isPro && company != null && !company.isEmpty;
   final logo = showCompany ? await _decodeLogo(company.logoBase64) : null;
   const contentW = _pageW - 2 * _marginX;
@@ -306,7 +306,7 @@ Future<List<QuotePage>> renderQuotePages(Estimate e,
   }
 
   total(L10n.t('totalCost'), L10n.money(s.total));
-  total('${L10n.t('profitAmt')} (${L10n.num(e.profitPercent)}%)',
+  total('${L10n.t('profitAmt')} (${e.profitLabel(L10n.t('fixed'), L10n.num)})',
       L10n.money(s.profit));
   total(L10n.t('custPrice'), L10n.money(s.price), strong: true);
   if (s.perUnit != null) {

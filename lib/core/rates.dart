@@ -2,18 +2,49 @@
 const List<String> kMachines = ['GTO', 'Demy', 'AMO', 'Double Demy'];
 const List<String> kLamTypes = ['glue', 'matte', 'spotuv'];
 
+/// A paper the user buys often, with its price per ream or per sheet.
+class PaperRate {
+  final String name;
+  final double rate;
+  final bool perReam;
+
+  const PaperRate({required this.name, required this.rate, this.perReam = true});
+
+  Map<String, dynamic> toJson() =>
+      {'name': name, 'rate': rate, 'perReam': perReam};
+
+  static PaperRate? fromJson(dynamic j) {
+    if (j is! Map) return null;
+    final name = (j['name'] as String? ?? '').trim();
+    final rate = j['rate'];
+    if (name.isEmpty || rate is! num) return null;
+    return PaperRate(
+        name: name, rate: rate.toDouble(), perReam: j['perReam'] != false);
+  }
+}
+
 class Rates {
   final Map<String, double> plate; // per plate
   final Map<String, double> printingMin; // minimum charge per plate
   final Map<String, double> printingPerThousand; // per 1000 impressions
   final Map<String, double> lamination; // per square inch
+  final List<PaperRate> papers; // user-managed, empty by default
 
   const Rates({
     required this.plate,
     required this.printingMin,
     required this.printingPerThousand,
     required this.lamination,
+    this.papers = const [],
   });
+
+  Rates copyWith({List<PaperRate>? papers}) => Rates(
+        plate: plate,
+        printingMin: printingMin,
+        printingPerThousand: printingPerThousand,
+        lamination: lamination,
+        papers: papers ?? this.papers,
+      );
 
   factory Rates.defaults() => Rates(
         plate: {'GTO': 120, 'Demy': 230, 'AMO': 230, 'Double Demy': 430},
@@ -32,6 +63,7 @@ class Rates {
         'printingMin': printingMin,
         'printingPerThousand': printingPerThousand,
         'lamination': lamination,
+        'papers': papers.map((p) => p.toJson()).toList(),
       };
 
   factory Rates.fromJson(Map<String, dynamic> j) {
@@ -52,6 +84,10 @@ class Rates {
       printingPerThousand:
           merge(d.printingPerThousand, j['printingPerThousand']),
       lamination: merge(d.lamination, j['lamination']),
+      papers: [
+        for (final p in (j['papers'] as List?) ?? const [])
+          if (PaperRate.fromJson(p) case final pr?) pr,
+      ],
     );
   }
 }

@@ -23,6 +23,7 @@ class _EstimateScreenState extends State<EstimateScreen> {
   late final TextEditingController _qty;
   late final TextEditingController _profit;
   late List<CostLine> _lines;
+  bool _profitFixed = false;
   String? _linesError;
 
   @override
@@ -32,7 +33,9 @@ class _EstimateScreenState extends State<EstimateScreen> {
     _customer = TextEditingController(text: e?.customer ?? '');
     _job = TextEditingController(text: e?.job ?? '');
     _qty = TextEditingController(text: e == null ? '' : '${e.quantity}');
-    _profit = TextEditingController(text: e == null ? '20' : '${e.profitPercent}');
+    _profit = TextEditingController(
+        text: e == null ? '20' : L10n.plain(e.profitPercent));
+    _profitFixed = e?.profitFixed ?? false;
     _lines = List.of(e?.lines ?? []);
     for (final c in [_qty, _profit]) {
       c.addListener(() => setState(() {}));
@@ -108,6 +111,7 @@ class _EstimateScreenState extends State<EstimateScreen> {
       quantity: _quantity,
       lines: _lines,
       profitPercent: _profitPct,
+      profitFixed: _profitFixed,
       createdAt: base?.createdAt ?? DateTime.now(),
     );
     final saved = await app.saveEstimate(est);
@@ -118,7 +122,7 @@ class _EstimateScreenState extends State<EstimateScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final s = summarize(_lines, _profitPct, _quantity);
+    final s = summarize(_lines, _profitPct, _quantity, fixed: _profitFixed);
     return Scaffold(
       appBar: AppBar(
           title: Text(L10n.t(
@@ -157,11 +161,30 @@ class _EstimateScreenState extends State<EstimateScreen> {
                   controller: _profit,
                   keyboardType:
                       const TextInputType.numberWithOptions(decimal: true),
-                  decoration: InputDecoration(labelText: L10n.t('profit')),
+                  decoration: InputDecoration(
+                      labelText: L10n.t('profit'),
+                      suffixText: _profitFixed ? '৳' : '%'),
                   validator: _numValidator,
                 ),
               ),
             ]),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerRight,
+              child: SegmentedButton<bool>(
+                style: const ButtonStyle(
+                    visualDensity: VisualDensity.compact),
+                segments: [
+                  ButtonSegment(
+                      value: false, label: Text(L10n.t('profitPct'))),
+                  ButtonSegment(
+                      value: true, label: Text(L10n.t('profitFixedAmt'))),
+                ],
+                selected: {_profitFixed},
+                onSelectionChanged: (v) =>
+                    setState(() => _profitFixed = v.first),
+              ),
+            ),
             const SizedBox(height: 20),
             Text(L10n.t('section'), style: Theme.of(context).textTheme.titleMedium),
             if (_lines.isEmpty)
@@ -201,7 +224,9 @@ class _EstimateScreenState extends State<EstimateScreen> {
                 padding: const EdgeInsets.all(12),
                 child: Column(children: [
                   _row(L10n.t('totalCost'), L10n.money(s.total)),
-                  _row(L10n.t('profitAmt'), L10n.money(s.profit)),
+                  _row(
+                      '${L10n.t('profitAmt')} (${_profitFixed ? L10n.t('fixed') : '${L10n.num(_profitPct)}%'})',
+                      L10n.money(s.profit)),
                   _row(L10n.t('custPrice'), L10n.money(s.price), bold: true),
                 ]),
               ),
