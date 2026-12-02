@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../core/buy.dart';
 import '../core/entitlement.dart';
 import '../core/license.dart';
 import '../l10n/strings.dart';
@@ -49,6 +51,16 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
     };
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
     if (r.isValid) _key.clear();
+  }
+
+  Future<void> _buy() async {
+    if (app.deviceId.isEmpty) return;
+    final ok = await launchUrl(buyProUri(app.deviceId),
+        mode: LaunchMode.externalApplication);
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(L10n.t('openBrowserFailed'))));
+    }
   }
 
   @override
@@ -137,6 +149,21 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
               ),
             ),
             const SizedBox(height: 12),
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(52),
+                  backgroundColor: const Color(0xFF188038)),
+              icon: const Icon(Icons.shopping_cart_checkout),
+              label: Text(L10n.t('buyPro')),
+              onPressed: app.deviceId.isEmpty ? null : _buy,
+            ),
+            const SizedBox(height: 6),
+            Text(L10n.t('buyProHint'),
+                style: Theme.of(ctx).textTheme.bodySmall),
+            const SizedBox(height: 20),
+            Text(L10n.t('orEnterKey'),
+                style: Theme.of(ctx).textTheme.titleSmall),
+            const SizedBox(height: 8),
             TextField(
               controller: _key,
               decoration: InputDecoration(
@@ -152,8 +179,9 @@ class _UpgradeScreenState extends State<UpgradeScreen> {
               onSubmitted: (_) => _activate(),
             ),
             const SizedBox(height: 12),
-            FilledButton.icon(
-              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+            OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(52)),
               icon: _busy
                   ? const SizedBox(
                       width: 18,

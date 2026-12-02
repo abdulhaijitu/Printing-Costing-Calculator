@@ -95,8 +95,18 @@ const Map<String, List<String>> _s = {
   'copyId': ['Copy', 'কপি'],
   'copied': ['Copied', 'কপি হয়েছে'],
   'howToGetKey': [
-    'Send this Device ID to us to get your license key. The key works only on this phone.',
-    'লাইসেন্স কী পেতে এই ডিভাইস আইডি আমাদের পাঠান। কী শুধু এই ফোনেই কাজ করবে।'
+    'Your license key is tied to this Device ID and works only on this phone.',
+    'লাইসেন্স কী এই ডিভাইস আইডির সাথে যুক্ত থাকে এবং শুধু এই ফোনেই কাজ করে।'
+  ],
+  'buyPro': ['Buy Pro — ৳500 / 1 year', 'প্রো কিনুন — ৳৫০০ / ১ বছর'],
+  'buyProHint': [
+    'Pay with bKash / Nagad in your browser. Your license key is shown right after payment; tap "Add to app" or paste it below.',
+    'ব্রাউজারে bKash / Nagad দিয়ে পেমেন্ট করুন। পেমেন্টের পরই লাইসেন্স কী দেখানো হবে; "অ্যাপে বসান" ট্যাপ করুন বা নিচে পেস্ট করুন।'
+  ],
+  'orEnterKey': ['Already have a key?', 'আগেই কী পেয়েছেন?'],
+  'openBrowserFailed': [
+    'Could not open the browser. Visit pcc.ctweb.app/buy.php and enter your Device ID.',
+    'ব্রাউজার খোলা গেল না। pcc.ctweb.app/buy.php-এ গিয়ে আপনার ডিভাইস আইডি দিন।'
   ],
   'licenseKey': ['License key', 'লাইসেন্স কী'],
   'activate': ['Activate', 'চালু করুন'],

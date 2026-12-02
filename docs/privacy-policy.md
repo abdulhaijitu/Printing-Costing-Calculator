@@ -8,8 +8,9 @@ Printing Costing Calculator ("the App") helps printing businesses estimate job c
 
 ## Summary
 
-- The App works fully offline. It does not require an internet connection and does not send any data to us or to third parties.
+- The App works fully offline. It does not require an internet connection and does not itself send any data to us or to third parties.
 - All information you enter stays on your device.
+- Buying Pro happens in your web browser, not inside the App. The only thing the App passes to that page is an anonymous Device ID (see "Buying Pro" below).
 - We do not collect personal data, usage analytics, crash reports, advertising identifiers, or location.
 - The App contains no advertising and no third-party tracking SDKs.
 
@@ -30,6 +31,13 @@ This data is never transmitted off your device by the App. It is deleted when yo
 
 The App does not request internet, location, contacts, microphone, camera, or background permissions.
 
+## Buying Pro
+
+- **Device ID:** the App derives a short code (for example `7K3F-Q9ZA`) from your device's Android ID using a one‑way hash. It cannot be turned back into the Android ID and is not linked to your name, phone number or account. License keys are tied to this code so a key works only on the phone it was bought for.
+- **Payment page:** tapping "Buy Pro" opens `https://pcc.ctweb.app` in your browser with your Device ID. Payment is handled there by **BD Pay** (bdpayment.online), which collects the details it needs to process a bKash / Nagad / card payment under its own privacy policy. We receive from BD Pay only the transaction ID, the amount, and the Device ID and plan you chose.
+- **What we keep:** for each purchase we store the transaction ID, Device ID, plan, amount and the issued license key on our server, so we can re‑issue your key if you lose it and to prevent duplicate charges. We do not receive or store your payment credentials.
+- **Returning to the App:** the payment page offers an "Add to app" link (`pcc://activate`) that passes the license key back to the App. The App checks the key offline and does not connect to our server at any point.
+
 ## Children
 
 The App is a business tool and is not directed at children under 13. We do not knowingly collect any information from children.
@@ -40,7 +48,9 @@ Because your data stays on your device, its security depends on your device's ow
 
 ## Changes to this policy
 
-If the App adds features that change how data is handled (for example, in-app purchases or cloud backup), we will update this policy and change the effective date above before those features are released.
+If the App adds features that change how data is handled (for example, cloud backup), we will update this policy and change the effective date above before those features are released.
+
+*2 December 2026: added the "Buying Pro" section for the Pro purchase flow introduced in version 1.2.0.*
 
 ## Contact
 
